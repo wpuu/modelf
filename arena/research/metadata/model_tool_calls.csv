@@ -1,0 +1,33 @@
+﻿model,model_organization,n_sessions,n_tool_calls,tool_calls_per_session
+Claude Fable 5.2 (high),Anthropic,312,8135,26.07
+Claude Haiku 5.5 (High),Anthropic,313,14250,45.53
+Claude Opus 5.5 (High),Anthropic,313,9218,29.45
+Claude Sonnet 5.5 (High),Anthropic,312,8131,26.06
+DeepSeek-V4-Pro (max),DeepSeek,312,14271,45.74
+DeepSeek-V4.1-Flash-20261017 (Max),DeepSeek,312,20247,64.89
+Ergo 1.0,Amazon,313,14594,46.63
+Gemini 3.8 Flash (High),Google,312,16323,52.32
+Gemini 4 Carbon (high),Google,313,11413,36.46
+Gemini 4 Neon (high),Google,312,11179,35.83
+Gemma 4 31B,Google,313,6219,19.87
+GLM-5.3 (Max),Z.ai,312,25804,82.71
+GLM-5.3-Flash,Z.ai,313,22122,70.68
+GPT-6 Luna (Max),OpenAI,312,23252,74.53
+GPT-6.1 Terra (Max),OpenAI,312,22552,72.28
+GPT-6.2 Astra (Max),OpenAI,313,11493,36.72
+GPT-6.2 Sol (Max),OpenAI,312,13413,42.99
+Grok 4.6 (xHigh),SpaceXAI,313,17794,56.85
+Grok 4.7 (xHigh),SpaceXAI,313,25502,81.48
+Inkling 2 Small,Thinking Machines,313,12577,40.18
+Kimi K3 (Max),Moonshot,312,16744,53.67
+LongCat 2.0,Meituan,312,10514,33.7
+MiMo-V2.6-Flash,Xiaomi,312,20072,64.33
+MiMo-V2.6-Pro,Xiaomi,313,12277,39.22
+MiniMax-M2.7,MiniMax,312,8657,27.75
+MiniMax-M3,MiniMax,313,17352,55.44
+Mistral Large 4,Mistral,312,15403,49.37
+Muse Ember (Max),Meta,313,8612,27.51
+Muse Wonder (Max),Meta,313,12953,41.38
+NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4),Nvidia,312,11113,35.62
+Qwen3.7-Max,Alibaba,313,11317,36.16
+Qwen3.8-Max,Alibaba,313,17447,55.74

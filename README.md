@@ -2,6 +2,7 @@
 
 ## Arena 公开配置与档位研究
 
+- [Arena 10K 研究与结果展示建议](arena/research/) 对照历史会话配置、官方榜单和 Dubias 的样本覆盖，说明哪些信号可用于提醒用户，哪些信息无法确认档位。
 - [官方配置与指纹覆盖对照表](arena/mapping/README.md) 列出 Arena 型号、公开档位、对应的 Dubias 指纹和同档回答数。[机器可读对照表](arena/mapping/coverage.json) 还保留每个身份的参考档位分布和 Dubias 版本。
 - [榜单快照](arena/catalog/latest.json) 取自 [LMArena 官方数据集](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) 的 Agent Capability 总榜。原榜单采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。这里筛选总榜、拆分型号与档位，保留原名和来源，按榜单发布日期记录[增删和变化](arena/history/)。首次记录是基线，不代表所有型号都在当天首次发布。
 - [同步任务](https://github.com/wpuu/modelf/actions/workflows/sync-arena.yml) 计划北京时间 02:37、08:37、14:37、20:37 检查，和 Dubias 错开 20 分钟。每次也按当前参考库重算对照表。榜单和映射一同发布，失败时保留此前的公开版本。
