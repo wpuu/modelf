@@ -1,0 +1,41 @@
+name: Sync Arena model catalog
+on:
+  schedule:
+    - cron: '37 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: dubias-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'wpuu/modelf' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Read the official Agent Capability data
+        run: python3 maintainer/arena_sync.py
+      - name: Map published configurations to the pinned Dubias snapshot
+        run: python3 maintainer/arena_map.py
+      - name: Publish catalog and mapping together
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add -- arena/catalog/ arena/history/ arena/mapping/
+          if git diff --cached --quiet; then
+            echo "No catalog or mapping changes."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Arena configurations and Dubias coverage'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push https://github.com/wpuu/modelf.git HEAD:main

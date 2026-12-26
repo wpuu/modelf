@@ -1,0 +1,971 @@
+{
+  "date": "2026-12-23",
+  "dubias_commit": "fec1f13a4a747eddbe6b787dd07d4d70a6eb5c08",
+  "reference_sha256": "d3d749df723de233549c136d1d7457de48daa812f30bc11455bb82a231a8dba5",
+  "summary": {
+    "configurations": 81,
+    "base_models": 74,
+    "published_efforts": 52,
+    "mapped": 62,
+    "shared": 3,
+    "unresolved": 19,
+    "explicit_effort_matches": 7
+  },
+  "models": [
+    {
+      "name": "Claude Fable 5.2 (Max)",
+      "base_model": "Claude Fable 5.2",
+      "effort": "max",
+      "dubias_id": "claude-fable-5.2",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6.3 Astra (Max)",
+      "base_model": "GPT-6.3 Astra",
+      "effort": "max",
+      "dubias_id": "gpt-6.3-astra",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36,
+        "max": 36,
+        "xhigh": 36
+      },
+      "same_effort_samples": 36
+    },
+    {
+      "name": "Claude Opus 5.5 (Max)",
+      "base_model": "Claude Opus 5.5",
+      "effort": "max",
+      "dubias_id": "claude-opus-5.5",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Claude Opus 5.6 (High)",
+      "base_model": "Claude Opus 5.6",
+      "effort": "high",
+      "dubias_id": "claude-opus-5.6",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Claude Sonnet 5.6 (Max)",
+      "base_model": "Claude Sonnet 5.6",
+      "effort": "max",
+      "dubias_id": "claude-sonnet-5.6",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Gemini 4 Neon (xHigh)",
+      "base_model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "dubias_id": "gemini-4-neon",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 144
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Gemini 4 Carbon (High)",
+      "base_model": "Gemini 4 Carbon",
+      "effort": "high",
+      "dubias_id": "gemini-4-carbon",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 144
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6.3 Astra (Medium)",
+      "base_model": "GPT-6.3 Astra",
+      "effort": "medium",
+      "dubias_id": "gpt-6.3-astra",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36,
+        "max": 36,
+        "xhigh": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Claude Sonnet 5.5 (Max)",
+      "base_model": "Claude Sonnet 5.5",
+      "effort": "max",
+      "dubias_id": "claude-sonnet-5.5",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Claude Opus 5.5 (High)",
+      "base_model": "Claude Opus 5.5",
+      "effort": "high",
+      "dubias_id": "claude-opus-5.5",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Gemini Helium (xHigh)",
+      "base_model": "Gemini Helium",
+      "effort": "xhigh",
+      "dubias_id": "gemini-helium",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 144
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Gemini 4 Hydrogen (xHigh)",
+      "base_model": "Gemini 4 Hydrogen",
+      "effort": "xhigh",
+      "dubias_id": "gemini-4-hydrogen",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 144
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6 Astra (Max)",
+      "base_model": "GPT-6 Astra",
+      "effort": "max",
+      "dubias_id": "gpt-6-astra",
+      "mapping": "shared",
+      "shared_label": "gpt-6-astra/6.1-sol",
+      "reference_efforts": {
+        "low": 36,
+        "max": 36,
+        "xhigh": 36
+      },
+      "same_effort_samples": 36
+    },
+    {
+      "name": "Claude Fable 5.1 (Max)",
+      "base_model": "Claude Fable 5.1",
+      "effort": "max",
+      "dubias_id": "claude-fable-5.1",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 49
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6.2 Astra (Max)",
+      "base_model": "GPT-6.2 Astra",
+      "effort": "max",
+      "dubias_id": "gpt-6.2-astra",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36,
+        "max": 36,
+        "xhigh": 36
+      },
+      "same_effort_samples": 36
+    },
+    {
+      "name": "GPT-6.1 Terra (Max)",
+      "base_model": "GPT-6.1 Terra",
+      "effort": "max",
+      "dubias_id": "gpt-6.1-terra",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6.1 Sol (Max)",
+      "base_model": "GPT-6.1 Sol",
+      "effort": "max",
+      "dubias_id": "gpt-6-astra",
+      "mapping": "shared",
+      "shared_label": "gpt-6-astra/6.1-sol",
+      "reference_efforts": {
+        "low": 36,
+        "max": 36,
+        "xhigh": 36
+      },
+      "same_effort_samples": 36
+    },
+    {
+      "name": "Claude Sonnet 5.5 (High)",
+      "base_model": "Claude Sonnet 5.5",
+      "effort": "high",
+      "dubias_id": "claude-sonnet-5.5",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Gemini 4 Argon (High)",
+      "base_model": "Gemini 4 Argon",
+      "effort": "high",
+      "dubias_id": "gemini-4-argon",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 144
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6.2 Sol (Max)",
+      "base_model": "GPT-6.2 Sol",
+      "effort": "max",
+      "dubias_id": "gpt-6.2-sol",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36,
+        "max": 36,
+        "xhigh": 36
+      },
+      "same_effort_samples": 36
+    },
+    {
+      "name": "Kimi K3.2 Flash (Max)",
+      "base_model": "Kimi K3.2 Flash",
+      "effort": "max",
+      "dubias_id": "kimi-k3.2-flash",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36,
+        "max": 36
+      },
+      "same_effort_samples": 36
+    },
+    {
+      "name": "MiniMax-M4",
+      "base_model": "MiniMax-M4",
+      "effort": null,
+      "dubias_id": "minimax-m4",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "GPT-6.1 Sol (Medium)",
+      "base_model": "GPT-6.1 Sol",
+      "effort": "medium",
+      "dubias_id": "gpt-6-astra",
+      "mapping": "shared",
+      "shared_label": "gpt-6-astra/6.1-sol",
+      "reference_efforts": {
+        "low": 36,
+        "max": 36,
+        "xhigh": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Claude Opus 5 (Max)",
+      "base_model": "Claude Opus 5",
+      "effort": "max",
+      "dubias_id": "claude-opus-5",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 33,
+        "none": 25,
+        "unknown": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Claude Fable 5 (High)",
+      "base_model": "Claude Fable 5",
+      "effort": "high",
+      "dubias_id": "claude-fable-5",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 38
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6 Sol (Max)",
+      "base_model": "GPT-6 Sol",
+      "effort": "max",
+      "dubias_id": "gpt-6-sol",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6.1 Terra (Medium)",
+      "base_model": "GPT-6.1 Terra",
+      "effort": "medium",
+      "dubias_id": "gpt-6.1-terra",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Qwen4-Max (xHigh)",
+      "base_model": "Qwen4-Max",
+      "effort": "xhigh",
+      "dubias_id": "qwen4-max",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "minimal": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Kimi K3.1 Pro (Max)",
+      "base_model": "Kimi K3.1 Pro",
+      "effort": "max",
+      "dubias_id": "kimi-k3.1-pro",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "none": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash-20261214 (Max)",
+      "base_model": "DeepSeek-V4.1-Flash-20261214",
+      "effort": "max",
+      "dubias_id": "deepseek-v4.1-flash-1214",
+      "mapping": "dated_alias",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Mistral 5 Flash (max)",
+      "base_model": "Mistral 5 Flash",
+      "effort": "max",
+      "dubias_id": "mistral-5-flash",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-5.6 Sol (xHigh)",
+      "base_model": "GPT-5.6 Sol",
+      "effort": "xhigh",
+      "dubias_id": "gpt-5.6-sol",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Hy4",
+      "base_model": "Hy4",
+      "effort": null,
+      "dubias_id": "hy4",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "none": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "GLM-5.4 (Max)",
+      "base_model": "GLM-5.4",
+      "effort": "max",
+      "dubias_id": "glm-5.4",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Muse Wonder (Max)",
+      "base_model": "Muse Wonder",
+      "effort": "max",
+      "dubias_id": "muse-wonder",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Muse Spark 1.3 (Max)",
+      "base_model": "Muse Spark 1.3",
+      "effort": "max",
+      "dubias_id": "muse-spark-1.3",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 14,
+        "low": 22
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Claude Haiku 5.5 (High)",
+      "base_model": "Claude Haiku 5.5",
+      "effort": "high",
+      "dubias_id": "claude-haiku-5.5",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "MiMo-V2.6-Pro",
+      "base_model": "MiMo-V2.6-Pro",
+      "effort": null,
+      "dubias_id": "mimo-v2.6-pro",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "none": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "Gemini 3.8 Flash (High)",
+      "base_model": "Gemini 3.8 Flash",
+      "effort": "high",
+      "dubias_id": "gemini-3.8-flash",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash-20261017 (Max)",
+      "base_model": "DeepSeek-V4.1-Flash-20261017",
+      "effort": "max",
+      "dubias_id": "deepseek-v4.1-flash-1017",
+      "mapping": "dated_alias",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Muse Ember 1.0 (Max)",
+      "base_model": "Muse Ember 1.0",
+      "effort": "max",
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Inkling 2 Small",
+      "base_model": "Inkling 2 Small",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "GLM-5.3 (Max)",
+      "base_model": "GLM-5.3",
+      "effort": "max",
+      "dubias_id": "glm-5.3",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Grok 4.7 (xHigh)",
+      "base_model": "Grok 4.7",
+      "effort": "xhigh",
+      "dubias_id": "grok-4.7",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Qwen3.8-Max",
+      "base_model": "Qwen3.8-Max",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Kimi K3 (Max)",
+      "base_model": "Kimi K3",
+      "effort": "max",
+      "dubias_id": "kimi-k3",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "none": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Claude Sonnet 5 (High)",
+      "base_model": "Claude Sonnet 5",
+      "effort": "high",
+      "dubias_id": "claude-sonnet-5",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36,
+        "unknown": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6 Luna (Max)",
+      "base_model": "GPT-6 Luna",
+      "effort": "max",
+      "dubias_id": "gpt-6-luna",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "MiMo-V2.6-Flash",
+      "base_model": "MiMo-V2.6-Flash",
+      "effort": null,
+      "dubias_id": "mimo-v2.6-flash",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "none": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "Qwen4-35B-A3B",
+      "base_model": "Qwen4-35B-A3B",
+      "effort": null,
+      "dubias_id": "qwen4-35b-a3b",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "minimal": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "Muse Ember 1.1 (Max)",
+      "base_model": "Muse Ember 1.1",
+      "effort": "max",
+      "dubias_id": "muse-ember-1.1",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Ergo",
+      "base_model": "Ergo",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Mistral 5 Nano (max)",
+      "base_model": "Mistral 5 Nano",
+      "effort": "max",
+      "dubias_id": "mistral-5-nano",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GLM-5.2 (Max)",
+      "base_model": "GLM-5.2",
+      "effort": "max",
+      "dubias_id": "glm-5.2",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "none": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Grok 4.6 (xHigh)",
+      "base_model": "Grok 4.6",
+      "effort": "xhigh",
+      "dubias_id": "grok-4.6",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GLM-5.3-Flash",
+      "base_model": "GLM-5.3-Flash",
+      "effort": null,
+      "dubias_id": "glm-5.3-flash",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "GPT-5.6 Terra (xHigh)",
+      "base_model": "GPT-5.6 Terra",
+      "effort": "xhigh",
+      "dubias_id": "gpt-5.6-terra",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Hy4 Flash",
+      "base_model": "Hy4 Flash",
+      "effort": null,
+      "dubias_id": "hy4-flash",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "none": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "Qwen3.8-Flash-Next",
+      "base_model": "Qwen3.8-Flash-Next",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Gemini 3.7 Flash (High)",
+      "base_model": "Gemini 3.7 Flash",
+      "effort": "high",
+      "dubias_id": "gemini-3.7-flash",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "GPT-6 Luna (Medium)",
+      "base_model": "GPT-6 Luna",
+      "effort": "medium",
+      "dubias_id": "gpt-6-luna",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Step 5 Preview",
+      "base_model": "Step 5 Preview",
+      "effort": null,
+      "dubias_id": "step-5-preview",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 34,
+        "low": 2
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "MiniMax-M3.1-Flash",
+      "base_model": "MiniMax-M3.1-Flash",
+      "effort": null,
+      "dubias_id": "minimax-m3.1-flash",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "Qwen3.8-27B",
+      "base_model": "Qwen3.8-27B",
+      "effort": null,
+      "dubias_id": "qwen3.8-27b",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "none": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "Mistral Large 4",
+      "base_model": "Mistral Large 4",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "GPT-6 Luna (Low)",
+      "base_model": "GPT-6 Luna",
+      "effort": "low",
+      "dubias_id": "gpt-6-luna",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "low": 36
+      },
+      "same_effort_samples": 36
+    },
+    {
+      "name": "Inkling 2 Mini",
+      "base_model": "Inkling 2 Mini",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Hy3",
+      "base_model": "Hy3",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Gemini 3.1 Pro Preview",
+      "base_model": "Gemini 3.1 Pro Preview",
+      "effort": null,
+      "dubias_id": "gemini-3.1-pro-preview",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 36
+      },
+      "same_effort_samples": null
+    },
+    {
+      "name": "Muse Spark 1.2 (xHigh)",
+      "base_model": "Muse Spark 1.2",
+      "effort": "xhigh",
+      "dubias_id": "muse-spark-1.2",
+      "mapping": "exact",
+      "shared_label": null,
+      "reference_efforts": {
+        "default": 27,
+        "low": 9
+      },
+      "same_effort_samples": 0
+    },
+    {
+      "name": "Qwen3.7-Max",
+      "base_model": "Qwen3.7-Max",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Qwen3.7-Plus",
+      "base_model": "Qwen3.7-Plus",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Beam 1.0 501B A23B",
+      "base_model": "Beam 1.0 501B A23B",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "MiniMax-M3",
+      "base_model": "MiniMax-M3",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Spark-X2.6",
+      "base_model": "Spark-X2.6",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Mistral Medium 3.5",
+      "base_model": "Mistral Medium 3.5",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+      "base_model": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Nemotron 3 Ultra",
+      "base_model": "Nemotron 3 Ultra",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Solar Pro 4",
+      "base_model": "Solar Pro 4",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Inkling",
+      "base_model": "Inkling",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    },
+    {
+      "name": "Inkling-Small",
+      "base_model": "Inkling-Small",
+      "effort": null,
+      "dubias_id": null,
+      "mapping": "unresolved",
+      "shared_label": null,
+      "reference_efforts": {},
+      "same_effort_samples": null
+    }
+  ]
+}
