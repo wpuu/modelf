@@ -1,0 +1,145 @@
+{
+  "modelf_version": "80f9cdf",
+  "source_sha256": "d3d749df723de233549c136d1d7457de48daa812f30bc11455bb82a231a8dba5",
+  "method": "Each query trimmed to the minimum requestedNumbers length across all three labels.",
+  "queries_with_further_trimming": 5,
+  "median_duplicate_fraction_per_response": {
+    "low": 0.016510462074978194,
+    "xhigh": 0.08272235547743673,
+    "max": 0.15331620891786862
+  },
+  "evaluations": {
+    "single": {
+      "low_vs_max": {
+        "model": {
+          "correct": 64,
+          "total": 72,
+          "accuracy": 0.8889,
+          "matrix": {
+            "low": {
+              "low": 36,
+              "max": 0
+            },
+            "max": {
+              "low": 8,
+              "max": 28
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 36,
+          "total": 72,
+          "accuracy": 0.5,
+          "matrix": {
+            "low": {
+              "low": 36,
+              "max": 0
+            },
+            "max": {
+              "low": 36,
+              "max": 0
+            }
+          }
+        }
+      },
+      "xhigh_vs_max": {
+        "model": {
+          "correct": 42,
+          "total": 72,
+          "accuracy": 0.5833,
+          "matrix": {
+            "xhigh": {
+              "xhigh": 22,
+              "max": 14
+            },
+            "max": {
+              "xhigh": 16,
+              "max": 20
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 36,
+          "total": 72,
+          "accuracy": 0.5,
+          "matrix": {
+            "xhigh": {
+              "xhigh": 36,
+              "max": 0
+            },
+            "max": {
+              "xhigh": 36,
+              "max": 0
+            }
+          }
+        }
+      }
+    },
+    "three_question_mean": {
+      "low_vs_max": {
+        "model": {
+          "correct": 22,
+          "total": 24,
+          "accuracy": 0.9167,
+          "matrix": {
+            "low": {
+              "low": 12,
+              "max": 0
+            },
+            "max": {
+              "low": 2,
+              "max": 10
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5,
+          "matrix": {
+            "low": {
+              "low": 12,
+              "max": 0
+            },
+            "max": {
+              "low": 12,
+              "max": 0
+            }
+          }
+        }
+      },
+      "xhigh_vs_max": {
+        "model": {
+          "correct": 14,
+          "total": 24,
+          "accuracy": 0.5833,
+          "matrix": {
+            "xhigh": {
+              "xhigh": 8,
+              "max": 4
+            },
+            "max": {
+              "xhigh": 6,
+              "max": 6
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5,
+          "matrix": {
+            "xhigh": {
+              "xhigh": 12,
+              "max": 0
+            },
+            "max": {
+              "xhigh": 12,
+              "max": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

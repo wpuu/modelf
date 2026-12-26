@@ -1,0 +1,354 @@
+{
+  "source_sha256": "d3d749df723de233549c136d1d7457de48daa812f30bc11455bb82a231a8dba5",
+  "seed": 42,
+  "counts": {
+    "records": 3,
+    "responses": 108,
+    "environments": 12,
+    "queries": 36
+  },
+  "matching_checks": {
+    "condition": true,
+    "expected_count": true,
+    "system_prompt": true,
+    "prompt": true
+  },
+  "lengths": {
+    "low": {
+      "under": 3,
+      "equal": 33,
+      "over": 0
+    },
+    "xhigh": {
+      "under": 2,
+      "equal": 34,
+      "over": 0
+    },
+    "max": {
+      "under": 0,
+      "equal": 36,
+      "over": 0
+    }
+  },
+  "batches": [
+    {
+      "label": "low",
+      "record_id": "5f7a6df8-b381-4f17-aea2-4de18330666b",
+      "channel": "openrouter/openai",
+      "start": "2026-12-11T19:11:37.342Z",
+      "end": "2026-12-11T19:13:12.399Z"
+    },
+    {
+      "label": "xhigh",
+      "record_id": "1c751f20-01df-460b-b5ef-783e36365849",
+      "channel": "openrouter/openai",
+      "start": "2026-12-17T06:55:38.518Z",
+      "end": "2026-12-17T07:04:26.098Z"
+    },
+    {
+      "label": "max",
+      "record_id": "1237391b-21a6-4e75-a3a3-9ac9d1649b02",
+      "channel": "openrouter/openai",
+      "start": "2026-12-17T06:55:38.518Z",
+      "end": "2026-12-17T07:07:43.230Z"
+    }
+  ],
+  "features": [
+    "unique_fraction",
+    "odd_fraction",
+    "mean_absolute_adjacent_difference",
+    "number_standard_deviation",
+    "adjacent_difference_one_fraction",
+    "lag2_equal_fraction"
+  ],
+  "evaluations": {
+    "single": {
+      "low_vs_xhigh_vs_max": {
+        "model": {
+          "correct": 60,
+          "total": 108,
+          "accuracy": 0.5556,
+          "matrix": {
+            "low": {
+              "low": 33,
+              "xhigh": 3,
+              "max": 0
+            },
+            "xhigh": {
+              "low": 15,
+              "xhigh": 7,
+              "max": 14
+            },
+            "max": {
+              "low": 2,
+              "xhigh": 14,
+              "max": 20
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 36,
+          "total": 108,
+          "accuracy": 0.3333,
+          "matrix": {
+            "low": {
+              "low": 36,
+              "xhigh": 0,
+              "max": 0
+            },
+            "xhigh": {
+              "low": 36,
+              "xhigh": 0,
+              "max": 0
+            },
+            "max": {
+              "low": 36,
+              "xhigh": 0,
+              "max": 0
+            }
+          }
+        }
+      },
+      "low_vs_xhigh": {
+        "model": {
+          "correct": 55,
+          "total": 72,
+          "accuracy": 0.7639,
+          "matrix": {
+            "low": {
+              "low": 34,
+              "xhigh": 2
+            },
+            "xhigh": {
+              "low": 15,
+              "xhigh": 21
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 36,
+          "total": 72,
+          "accuracy": 0.5,
+          "matrix": {
+            "low": {
+              "low": 36,
+              "xhigh": 0
+            },
+            "xhigh": {
+              "low": 36,
+              "xhigh": 0
+            }
+          }
+        }
+      },
+      "low_vs_max": {
+        "model": {
+          "correct": 64,
+          "total": 72,
+          "accuracy": 0.8889,
+          "matrix": {
+            "low": {
+              "low": 36,
+              "max": 0
+            },
+            "max": {
+              "low": 8,
+              "max": 28
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 36,
+          "total": 72,
+          "accuracy": 0.5,
+          "matrix": {
+            "low": {
+              "low": 36,
+              "max": 0
+            },
+            "max": {
+              "low": 36,
+              "max": 0
+            }
+          }
+        }
+      },
+      "xhigh_vs_max": {
+        "model": {
+          "correct": 41,
+          "total": 72,
+          "accuracy": 0.5694,
+          "matrix": {
+            "xhigh": {
+              "xhigh": 21,
+              "max": 15
+            },
+            "max": {
+              "xhigh": 16,
+              "max": 20
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 36,
+          "total": 72,
+          "accuracy": 0.5,
+          "matrix": {
+            "xhigh": {
+              "xhigh": 36,
+              "max": 0
+            },
+            "max": {
+              "xhigh": 36,
+              "max": 0
+            }
+          }
+        }
+      }
+    },
+    "three_question_mean": {
+      "low_vs_xhigh_vs_max": {
+        "model": {
+          "correct": 21,
+          "total": 36,
+          "accuracy": 0.5833,
+          "matrix": {
+            "low": {
+              "low": 11,
+              "xhigh": 1,
+              "max": 0
+            },
+            "xhigh": {
+              "low": 4,
+              "xhigh": 4,
+              "max": 4
+            },
+            "max": {
+              "low": 0,
+              "xhigh": 6,
+              "max": 6
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 12,
+          "total": 36,
+          "accuracy": 0.3333,
+          "matrix": {
+            "low": {
+              "low": 12,
+              "xhigh": 0,
+              "max": 0
+            },
+            "xhigh": {
+              "low": 12,
+              "xhigh": 0,
+              "max": 0
+            },
+            "max": {
+              "low": 12,
+              "xhigh": 0,
+              "max": 0
+            }
+          }
+        }
+      },
+      "low_vs_xhigh": {
+        "model": {
+          "correct": 19,
+          "total": 24,
+          "accuracy": 0.7917,
+          "matrix": {
+            "low": {
+              "low": 11,
+              "xhigh": 1
+            },
+            "xhigh": {
+              "low": 4,
+              "xhigh": 8
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5,
+          "matrix": {
+            "low": {
+              "low": 12,
+              "xhigh": 0
+            },
+            "xhigh": {
+              "low": 12,
+              "xhigh": 0
+            }
+          }
+        }
+      },
+      "low_vs_max": {
+        "model": {
+          "correct": 22,
+          "total": 24,
+          "accuracy": 0.9167,
+          "matrix": {
+            "low": {
+              "low": 12,
+              "max": 0
+            },
+            "max": {
+              "low": 2,
+              "max": 10
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5,
+          "matrix": {
+            "low": {
+              "low": 12,
+              "max": 0
+            },
+            "max": {
+              "low": 12,
+              "max": 0
+            }
+          }
+        }
+      },
+      "xhigh_vs_max": {
+        "model": {
+          "correct": 14,
+          "total": 24,
+          "accuracy": 0.5833,
+          "matrix": {
+            "xhigh": {
+              "xhigh": 8,
+              "max": 4
+            },
+            "max": {
+              "xhigh": 6,
+              "max": 6
+            }
+          }
+        },
+        "majority_baseline": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5,
+          "matrix": {
+            "xhigh": {
+              "xhigh": 12,
+              "max": 0
+            },
+            "max": {
+              "xhigh": 12,
+              "max": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

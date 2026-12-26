@@ -1,5 +1,12 @@
 # wpuu-model-f
 
+## Arena 公开配置与档位研究
+
+- [官方配置与指纹覆盖对照表](arena/mapping/README.md) 列出 Arena 型号、公开档位、对应的 Dubias 指纹和同档回答数。[机器可读对照表](arena/mapping/coverage.json) 还保留每个身份的参考档位分布和 Dubias 版本。
+- [榜单快照](arena/catalog/latest.json) 取自 [LMArena 官方数据集](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) 的 Agent Capability 总榜。原榜单采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。这里筛选总榜、拆分型号与档位，保留原名和来源，按榜单发布日期记录[增删和变化](arena/history/)。首次记录是基线，不代表所有型号都在当天首次发布。
+- [同步任务](https://github.com/wpuu/modelf/actions/workflows/sync-arena.yml) 计划北京时间 02:37、08:37、14:37、20:37 检查，和 Dubias 错开 20 分钟。每次也按当前参考库重算对照表。榜单和映射一同发布，失败时保留此前的公开版本。
+- [GPT-6.3 Astra 档位研究](effort/研究报告.md) 是基于指定版本的离线分析，不随榜单自动改写。榜单有某个档位只说明该配置公开参与过评估。样本档位来自请求设置，无法证明某次会话的真实档位。研究结果不参与 Dubias 打分。
+
 ## Dubias 模型指纹库镜像
 
 本仓库独立维护 [Ikaleio/Dubias](https://github.com/Ikaleio/dubias) 的完整 Git 文件快照。上游代码与数据按原始精度保留，未修改评分、候选重排或校准参数。

@@ -84,7 +84,7 @@ def main():
     out = ARENA / 'mapping'
     out.mkdir(exist_ok=True)
     (out / 'coverage.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n',
-                                       encoding='utf-8')
+                                       encoding='utf-8', newline='\n')
     lines = ['# Arena 档位与 Dubias 样本覆盖', '',
              f"榜单日期 {catalog['date']} · Dubias 版本 {snapshot['commit'][:8]}。"
              f"共 {summary['base_models']} 个基础型号、{len(rows)} 项配置。",
@@ -105,7 +105,7 @@ def main():
     lines += ['', '来源为 [Arena 官方榜单](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)（lmarena-ai，'
               '[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），筛选 Agent Capability 总榜后与 '
               '[Dubias 公开参考批次](../../upstream/data/) 对照。']
-    (out / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    (out / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
     print(summary)
 
 
