@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
-  "dubias_commit": "8256f190c9cccb72e16ad0d2827e057644f657df",
-  "reference_sha256": "d3d749df723de233549c136d1d7457de48daa812f30bc11455bb82a231a8dba5",
+  "dubias_commit": "10d6bf291a03424066f7e6fa6854f51d58600371",
+  "reference_sha256": "aa72b5b2c08c9b4637e34e31c10faa66b0e561526f02af40928d7817314ba168",
   "summary": {
     "configurations": 81,
     "base_models": 74,
