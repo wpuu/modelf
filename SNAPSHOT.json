@@ -1,9 +1,9 @@
 {
   "source": "https://github.com/Ikaleio/dubias.git",
   "branch": "main",
-  "commit": "10d6bf291a03424066f7e6fa6854f51d58600371",
-  "tree": "33d82d3e532efd3cf33295bdb075cb623cbfd469",
-  "synced_at": "2026-12-27T13:31:24.336133+00:00",
+  "commit": "faad7e4c3a79715b81864e075ca0a0aa17c3681a",
+  "tree": "6dae2defb0afa76cdc7a6500e8cc69e6c3cf626b",
+  "synced_at": "2026-12-27T22:24:48.458955+00:00",
   "binding": {
     "reference_sha256": "aa72b5b2c08c9b4637e34e31c10faa66b0e561526f02af40928d7817314ba168",
     "model_ids": [
@@ -698,20 +698,20 @@
       "size": 74
     },
     "docs/content/docs/web/connection.en.mdx": {
-      "sha256": "2e1a4b0ea543d3f11428d7e977508c25fe99cdb48acdf702cfca9eada6114348",
-      "size": 8096
+      "sha256": "776b7a373420d9d0096381bb3e227a0b6a977568aa64b40f9236cb3464e346a0",
+      "size": 8164
     },
     "docs/content/docs/web/connection.mdx": {
-      "sha256": "d41b5709c8f19e0f4991d503df804f7848be1943a402a8ca263496e74247d1e6",
-      "size": 7672
+      "sha256": "bf3ea6e86190cfa4c876efe4630f9f428f232026156af1d5f97665852e5abf31",
+      "size": 7738
     },
     "docs/content/docs/web/index.en.mdx": {
-      "sha256": "f317a4ea09bc52dc9c3b924448073f5f47b5d8412d90e2077d063d91493e747e",
-      "size": 7577
+      "sha256": "3677638d597d3d4434c3a9dbdb4a61f2d9b275653ad22885f4d791b8bb21a20c",
+      "size": 7827
     },
     "docs/content/docs/web/index.mdx": {
-      "sha256": "a6cb7a8b5d4f181b31bb59b69c784b36aa21cedb2c51dd93430f5020888225bc",
-      "size": 7146
+      "sha256": "db3bb12f4edd0b0b3e56823ba00d8913e51d99fcd5b6c77157a5d47505463c53",
+      "size": 7482
     },
     "docs/content/openapi.zh.json": {
       "sha256": "8892208fa455ea1aebd10de2a141c32e8b35847648fadda82dd29b4dd1724759",
@@ -1334,8 +1334,8 @@
       "size": 78292
     },
     "web/src/components/api-config-panel.tsx": {
-      "sha256": "9df2ad1900e735439525915ec71eb4521f58ebea6c2a0c7d51e3d461097b74af",
-      "size": 21701
+      "sha256": "a705eabb89e406dda456148d542939e740569d8b4ef4c905b5c77efce52848ba",
+      "size": 21632
     },
     "web/src/components/app-shell.tsx": {
       "sha256": "fdfcabfc15b219d4d39be4a5994d89520282cca56b829e911223aac6a8de0421",
@@ -1502,28 +1502,28 @@
       "size": 2836
     },
     "web/src/i18n/fr.ts": {
-      "sha256": "4dfc6065cb8daa0e6d01609578f63323042e64df5ab31b0757760f9deea796cf",
-      "size": 31382
+      "sha256": "43afe02a5a3e4b727ff1d23ea77de48334424c305751e9c4222ea41c89926cfa",
+      "size": 31526
     },
     "web/src/i18n/index.tsx": {
       "sha256": "9592260b0b890e471ade3799ad43f00f005131f6faeb6774086b045039c27423",
       "size": 4625
     },
     "web/src/i18n/ja.ts": {
-      "sha256": "b74ad6610594895b4f25d076f9b79332b059a25f04ff66a263bdc6a5da824131",
-      "size": 36375
+      "sha256": "88061b50c0220d6838991f72fb80b9dcb7bbd8bd3246e40ccaa1ffb4f80c2b73",
+      "size": 36504
     },
     "web/src/i18n/messages.ts": {
-      "sha256": "bc23a758b2f486bfc8f7bf1d60df4df92485c7485af098978fa9c8541a561f87",
-      "size": 54194
+      "sha256": "4a846fd395148c103ae121d758205aaf25718d2bbb0f3c6f6f97f8f8f6183eaf",
+      "size": 54361
     },
     "web/src/i18n/ru.ts": {
-      "sha256": "210f8ab27a6bd984020b35f5b9d13e2649bdd83c89b766f9c48b8f860ef76157",
-      "size": 43508
+      "sha256": "0d9cbe2e4d48f4f172ea04378528ccc2631480b7fbbc3014a5d8dda4d2c0c194",
+      "size": 43726
     },
     "web/src/i18n/zh-hant.ts": {
-      "sha256": "f4fa2938ef9901adadb8c6555d43f990921f1f582bbe43b5c0dc7e5f5476f001",
-      "size": 26006
+      "sha256": "5be5f2907a443d43dbce1e6756059ff3755b062f18e4bbe0b3f3dcf4afe80770",
+      "size": 26102
     },
     "web/src/index.css": {
       "sha256": "9e859c599471ee3a01ce2f81bbe314cde143c7a25258e715f15b286d2a3f7799",
@@ -1542,8 +1542,8 @@
       "size": 8229
     },
     "web/src/lib/config.ts": {
-      "sha256": "a89d7f3fc2cdd106d1fddee191e245320840aa244150ef9a6c0add0d80e787d3",
-      "size": 11552
+      "sha256": "943f634235f36f767734457ddc549ceaac2f32c0d6d22e9bf559145e848f2c6e",
+      "size": 8052
     },
     "web/src/lib/detection-stats.ts": {
       "sha256": "a9461453596eba34af846038ebcda1a1bbbdf887346d39b79adbd00a763b7f27",
@@ -1646,8 +1646,8 @@
       "size": 236
     },
     "web/src/routes/detect.tsx": {
-      "sha256": "9c81824200f2dbb6d6a18ebb36de1d38026499d51a8145b5b9919ae7da335d97",
-      "size": 32720
+      "sha256": "4652856ab0062f9c3fefc68849de177d05fbb7917f73a5ee7dfdc9451a61a0d7",
+      "size": 32730
     },
     "web/src/routes/library-model.tsx": {
       "sha256": "d4c103bb575ec5d8ea2eecb95f69fcf75ae012bb9cf58f98ade73341b75e5436",
