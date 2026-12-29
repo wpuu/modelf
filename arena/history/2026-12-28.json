@@ -1,0 +1,1477 @@
+[
+  {
+    "date": "2026-12-28",
+    "source_file_oid": "e82f2fbb152a2ee114ad19b2d3e0d443a9790b4b",
+    "added": [
+      {
+        "name": "Muse Glimmer 1.5 (xhigh)",
+        "base_model": "Muse Glimmer 1.5",
+        "effort": "xhigh",
+        "organization": "meta",
+        "rank": 66,
+        "session_count": 8172
+      }
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "before": {
+          "name": "Beam 1.0 501B A23B",
+          "base_model": "Beam 1.0 501B A23B",
+          "effort": null,
+          "organization": "reflection",
+          "rank": 73,
+          "session_count": 9056
+        },
+        "after": {
+          "name": "Beam 1.0 501B A23B",
+          "base_model": "Beam 1.0 501B A23B",
+          "effort": null,
+          "organization": "reflection",
+          "rank": 75,
+          "session_count": 9033
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Fable 5 (High)",
+          "base_model": "Claude Fable 5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 25,
+          "session_count": 30316
+        },
+        "after": {
+          "name": "Claude Fable 5 (High)",
+          "base_model": "Claude Fable 5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 25,
+          "session_count": 30360
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Fable 5.1 (Max)",
+          "base_model": "Claude Fable 5.1",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 14,
+          "session_count": 11824
+        },
+        "after": {
+          "name": "Claude Fable 5.1 (Max)",
+          "base_model": "Claude Fable 5.1",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 14,
+          "session_count": 11868
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Fable 5.2 (Max)",
+          "base_model": "Claude Fable 5.2",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 1,
+          "session_count": 15316
+        },
+        "after": {
+          "name": "Claude Fable 5.2 (Max)",
+          "base_model": "Claude Fable 5.2",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 1,
+          "session_count": 15083
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Haiku 5.5 (High)",
+          "base_model": "Claude Haiku 5.5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 37,
+          "session_count": 30542
+        },
+        "after": {
+          "name": "Claude Haiku 5.5 (High)",
+          "base_model": "Claude Haiku 5.5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 36,
+          "session_count": 32594
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Opus 5 (Max)",
+          "base_model": "Claude Opus 5",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 24,
+          "session_count": 17993
+        },
+        "after": {
+          "name": "Claude Opus 5 (Max)",
+          "base_model": "Claude Opus 5",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 24,
+          "session_count": 18059
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Opus 5.5 (High)",
+          "base_model": "Claude Opus 5.5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 10,
+          "session_count": 21175
+        },
+        "after": {
+          "name": "Claude Opus 5.5 (High)",
+          "base_model": "Claude Opus 5.5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 11,
+          "session_count": 20247
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Opus 5.5 (Max)",
+          "base_model": "Claude Opus 5.5",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 3,
+          "session_count": 10107
+        },
+        "after": {
+          "name": "Claude Opus 5.5 (Max)",
+          "base_model": "Claude Opus 5.5",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 3,
+          "session_count": 9853
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Opus 5.6 (High)",
+          "base_model": "Claude Opus 5.6",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 4,
+          "session_count": 13773
+        },
+        "after": {
+          "name": "Claude Opus 5.6 (High)",
+          "base_model": "Claude Opus 5.6",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 4,
+          "session_count": 17495
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Sonnet 5 (High)",
+          "base_model": "Claude Sonnet 5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 47,
+          "session_count": 23612
+        },
+        "after": {
+          "name": "Claude Sonnet 5 (High)",
+          "base_model": "Claude Sonnet 5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 42,
+          "session_count": 23661
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Sonnet 5.5 (High)",
+          "base_model": "Claude Sonnet 5.5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 18,
+          "session_count": 9300
+        },
+        "after": {
+          "name": "Claude Sonnet 5.5 (High)",
+          "base_model": "Claude Sonnet 5.5",
+          "effort": "high",
+          "organization": "anthropic",
+          "rank": 22,
+          "session_count": 9179
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Sonnet 5.5 (Max)",
+          "base_model": "Claude Sonnet 5.5",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 9,
+          "session_count": 6104
+        },
+        "after": {
+          "name": "Claude Sonnet 5.5 (Max)",
+          "base_model": "Claude Sonnet 5.5",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 9,
+          "session_count": 6008
+        }
+      },
+      {
+        "before": {
+          "name": "Claude Sonnet 5.6 (Max)",
+          "base_model": "Claude Sonnet 5.6",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 5,
+          "session_count": 12003
+        },
+        "after": {
+          "name": "Claude Sonnet 5.6 (Max)",
+          "base_model": "Claude Sonnet 5.6",
+          "effort": "max",
+          "organization": "anthropic",
+          "rank": 5,
+          "session_count": 11357
+        }
+      },
+      {
+        "before": {
+          "name": "DeepSeek-V4.1-Flash-20261017 (Max)",
+          "base_model": "DeepSeek-V4.1-Flash-20261017",
+          "effort": "max",
+          "organization": "deepseek",
+          "rank": 40,
+          "session_count": 160731
+        },
+        "after": {
+          "name": "DeepSeek-V4.1-Flash-20261017 (Max)",
+          "base_model": "DeepSeek-V4.1-Flash-20261017",
+          "effort": "max",
+          "organization": "deepseek",
+          "rank": 43,
+          "session_count": 160227
+        }
+      },
+      {
+        "before": {
+          "name": "DeepSeek-V4.1-Flash-20261214 (Max)",
+          "base_model": "DeepSeek-V4.1-Flash-20261214",
+          "effort": "max",
+          "organization": "deepseek",
+          "rank": 30,
+          "session_count": 16508
+        },
+        "after": {
+          "name": "DeepSeek-V4.1-Flash-20261214 (Max)",
+          "base_model": "DeepSeek-V4.1-Flash-20261214",
+          "effort": "max",
+          "organization": "deepseek",
+          "rank": 30,
+          "session_count": 16442
+        }
+      },
+      {
+        "before": {
+          "name": "Ergo",
+          "base_model": "Ergo",
+          "effort": null,
+          "organization": "amazon",
+          "rank": 52,
+          "session_count": 16758
+        },
+        "after": {
+          "name": "Ergo",
+          "base_model": "Ergo",
+          "effort": null,
+          "organization": "amazon",
+          "rank": 53,
+          "session_count": 16845
+        }
+      },
+      {
+        "before": {
+          "name": "GLM-5.2 (Max)",
+          "base_model": "GLM-5.2",
+          "effort": "max",
+          "organization": "zai",
+          "rank": 54,
+          "session_count": 53489
+        },
+        "after": {
+          "name": "GLM-5.2 (Max)",
+          "base_model": "GLM-5.2",
+          "effort": "max",
+          "organization": "zai",
+          "rank": 54,
+          "session_count": 53445
+        }
+      },
+      {
+        "before": {
+          "name": "GLM-5.3 (Max)",
+          "base_model": "GLM-5.3",
+          "effort": "max",
+          "organization": "zai",
+          "rank": 43,
+          "session_count": 62367
+        },
+        "after": {
+          "name": "GLM-5.3 (Max)",
+          "base_model": "GLM-5.3",
+          "effort": "max",
+          "organization": "zai",
+          "rank": 47,
+          "session_count": 62328
+        }
+      },
+      {
+        "before": {
+          "name": "GLM-5.3-Flash",
+          "base_model": "GLM-5.3-Flash",
+          "effort": null,
+          "organization": "zai",
+          "rank": 56,
+          "session_count": 70846
+        },
+        "after": {
+          "name": "GLM-5.3-Flash",
+          "base_model": "GLM-5.3-Flash",
+          "effort": null,
+          "organization": "zai",
+          "rank": 58,
+          "session_count": 77114
+        }
+      },
+      {
+        "before": {
+          "name": "GLM-5.4 (Max)",
+          "base_model": "GLM-5.4",
+          "effort": "max",
+          "organization": "zai",
+          "rank": 34,
+          "session_count": 9068
+        },
+        "after": {
+          "name": "GLM-5.4 (Max)",
+          "base_model": "GLM-5.4",
+          "effort": "max",
+          "organization": "zai",
+          "rank": 34,
+          "session_count": 9121
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-5.6 Sol (xHigh)",
+          "base_model": "GPT-5.6 Sol",
+          "effort": "xhigh",
+          "organization": "openai",
+          "rank": 32,
+          "session_count": 28265
+        },
+        "after": {
+          "name": "GPT-5.6 Sol (xHigh)",
+          "base_model": "GPT-5.6 Sol",
+          "effort": "xhigh",
+          "organization": "openai",
+          "rank": 33,
+          "session_count": 28299
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-5.6 Terra (xHigh)",
+          "base_model": "GPT-5.6 Terra",
+          "effort": "xhigh",
+          "organization": "openai",
+          "rank": 57,
+          "session_count": 32961
+        },
+        "after": {
+          "name": "GPT-5.6 Terra (xHigh)",
+          "base_model": "GPT-5.6 Terra",
+          "effort": "xhigh",
+          "organization": "openai",
+          "rank": 56,
+          "session_count": 33078
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6 Astra (Max)",
+          "base_model": "GPT-6 Astra",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 13,
+          "session_count": 12196
+        },
+        "after": {
+          "name": "GPT-6 Astra (Max)",
+          "base_model": "GPT-6 Astra",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 13,
+          "session_count": 12168
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6 Luna (Low)",
+          "base_model": "GPT-6 Luna",
+          "effort": "low",
+          "organization": "openai",
+          "rank": 66,
+          "session_count": 146985
+        },
+        "after": {
+          "name": "GPT-6 Luna (Low)",
+          "base_model": "GPT-6 Luna",
+          "effort": "low",
+          "organization": "openai",
+          "rank": 68,
+          "session_count": 146745
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6 Luna (Max)",
+          "base_model": "GPT-6 Luna",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 48,
+          "session_count": 279387
+        },
+        "after": {
+          "name": "GPT-6 Luna (Max)",
+          "base_model": "GPT-6 Luna",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 48,
+          "session_count": 278850
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6 Luna (Medium)",
+          "base_model": "GPT-6 Luna",
+          "effort": "medium",
+          "organization": "openai",
+          "rank": 61,
+          "session_count": 266880
+        },
+        "after": {
+          "name": "GPT-6 Luna (Medium)",
+          "base_model": "GPT-6 Luna",
+          "effort": "medium",
+          "organization": "openai",
+          "rank": 61,
+          "session_count": 266239
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6 Sol (Max)",
+          "base_model": "GPT-6 Sol",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 26,
+          "session_count": 11143
+        },
+        "after": {
+          "name": "GPT-6 Sol (Max)",
+          "base_model": "GPT-6 Sol",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 26,
+          "session_count": 11232
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6.1 Sol (Max)",
+          "base_model": "GPT-6.1 Sol",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 17,
+          "session_count": 28099
+        },
+        "after": {
+          "name": "GPT-6.1 Sol (Max)",
+          "base_model": "GPT-6.1 Sol",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 16,
+          "session_count": 28193
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6.1 Sol (Medium)",
+          "base_model": "GPT-6.1 Sol",
+          "effort": "medium",
+          "organization": "openai",
+          "rank": 23,
+          "session_count": 28601
+        },
+        "after": {
+          "name": "GPT-6.1 Sol (Medium)",
+          "base_model": "GPT-6.1 Sol",
+          "effort": "medium",
+          "organization": "openai",
+          "rank": 23,
+          "session_count": 28728
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6.1 Terra (Max)",
+          "base_model": "GPT-6.1 Terra",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 16,
+          "session_count": 33888
+        },
+        "after": {
+          "name": "GPT-6.1 Terra (Max)",
+          "base_model": "GPT-6.1 Terra",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 17,
+          "session_count": 33967
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6.1 Terra (Medium)",
+          "base_model": "GPT-6.1 Terra",
+          "effort": "medium",
+          "organization": "openai",
+          "rank": 27,
+          "session_count": 102741
+        },
+        "after": {
+          "name": "GPT-6.1 Terra (Medium)",
+          "base_model": "GPT-6.1 Terra",
+          "effort": "medium",
+          "organization": "openai",
+          "rank": 27,
+          "session_count": 102598
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6.2 Astra (Max)",
+          "base_model": "GPT-6.2 Astra",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 15,
+          "session_count": 13057
+        },
+        "after": {
+          "name": "GPT-6.2 Astra (Max)",
+          "base_model": "GPT-6.2 Astra",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 15,
+          "session_count": 13114
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6.2 Sol (Max)",
+          "base_model": "GPT-6.2 Sol",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 20,
+          "session_count": 11917
+        },
+        "after": {
+          "name": "GPT-6.2 Sol (Max)",
+          "base_model": "GPT-6.2 Sol",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 21,
+          "session_count": 12024
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6.3 Astra (Max)",
+          "base_model": "GPT-6.3 Astra",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 2,
+          "session_count": 9099
+        },
+        "after": {
+          "name": "GPT-6.3 Astra (Max)",
+          "base_model": "GPT-6.3 Astra",
+          "effort": "max",
+          "organization": "openai",
+          "rank": 2,
+          "session_count": 9057
+        }
+      },
+      {
+        "before": {
+          "name": "GPT-6.3 Astra (Medium)",
+          "base_model": "GPT-6.3 Astra",
+          "effort": "medium",
+          "organization": "openai",
+          "rank": 8,
+          "session_count": 5851
+        },
+        "after": {
+          "name": "GPT-6.3 Astra (Medium)",
+          "base_model": "GPT-6.3 Astra",
+          "effort": "medium",
+          "organization": "openai",
+          "rank": 8,
+          "session_count": 5942
+        }
+      },
+      {
+        "before": {
+          "name": "Gemini 3.1 Pro Preview",
+          "base_model": "Gemini 3.1 Pro Preview",
+          "effort": null,
+          "organization": "google",
+          "rank": 69,
+          "session_count": 42194
+        },
+        "after": {
+          "name": "Gemini 3.1 Pro Preview",
+          "base_model": "Gemini 3.1 Pro Preview",
+          "effort": null,
+          "organization": "google",
+          "rank": 70,
+          "session_count": 42272
+        }
+      },
+      {
+        "before": {
+          "name": "Gemini 3.7 Flash (High)",
+          "base_model": "Gemini 3.7 Flash",
+          "effort": "high",
+          "organization": "google",
+          "rank": 60,
+          "session_count": 43809
+        },
+        "after": {
+          "name": "Gemini 3.7 Flash (High)",
+          "base_model": "Gemini 3.7 Flash",
+          "effort": "high",
+          "organization": "google",
+          "rank": 60,
+          "session_count": 43868
+        }
+      },
+      {
+        "before": {
+          "name": "Gemini 3.8 Flash (High)",
+          "base_model": "Gemini 3.8 Flash",
+          "effort": "high",
+          "organization": "google",
+          "rank": 39,
+          "session_count": 36944
+        },
+        "after": {
+          "name": "Gemini 3.8 Flash (High)",
+          "base_model": "Gemini 3.8 Flash",
+          "effort": "high",
+          "organization": "google",
+          "rank": 39,
+          "session_count": 37000
+        }
+      },
+      {
+        "before": {
+          "name": "Gemini 4 Argon (High)",
+          "base_model": "Gemini 4 Argon",
+          "effort": "high",
+          "organization": "google",
+          "rank": 19,
+          "session_count": 40943
+        },
+        "after": {
+          "name": "Gemini 4 Argon (High)",
+          "base_model": "Gemini 4 Argon",
+          "effort": "high",
+          "organization": "google",
+          "rank": 18,
+          "session_count": 40807
+        }
+      },
+      {
+        "before": {
+          "name": "Gemini 4 Carbon (High)",
+          "base_model": "Gemini 4 Carbon",
+          "effort": "high",
+          "organization": "google",
+          "rank": 7,
+          "session_count": 61646
+        },
+        "after": {
+          "name": "Gemini 4 Carbon (High)",
+          "base_model": "Gemini 4 Carbon",
+          "effort": "high",
+          "organization": "google",
+          "rank": 7,
+          "session_count": 61272
+        }
+      },
+      {
+        "before": {
+          "name": "Gemini 4 Hydrogen (xHigh)",
+          "base_model": "Gemini 4 Hydrogen",
+          "effort": "xhigh",
+          "organization": "google",
+          "rank": 12,
+          "session_count": 17739
+        },
+        "after": {
+          "name": "Gemini 4 Hydrogen (xHigh)",
+          "base_model": "Gemini 4 Hydrogen",
+          "effort": "xhigh",
+          "organization": "google",
+          "rank": 12,
+          "session_count": 17644
+        }
+      },
+      {
+        "before": {
+          "name": "Gemini 4 Neon (xHigh)",
+          "base_model": "Gemini 4 Neon",
+          "effort": "xhigh",
+          "organization": "google",
+          "rank": 6,
+          "session_count": 15676
+        },
+        "after": {
+          "name": "Gemini 4 Neon (xHigh)",
+          "base_model": "Gemini 4 Neon",
+          "effort": "xhigh",
+          "organization": "google",
+          "rank": 6,
+          "session_count": 15684
+        }
+      },
+      {
+        "before": {
+          "name": "Gemini Helium (xHigh)",
+          "base_model": "Gemini Helium",
+          "effort": "xhigh",
+          "organization": "google",
+          "rank": 11,
+          "session_count": 8025
+        },
+        "after": {
+          "name": "Gemini Helium (xHigh)",
+          "base_model": "Gemini Helium",
+          "effort": "xhigh",
+          "organization": "google",
+          "rank": 10,
+          "session_count": 8000
+        }
+      },
+      {
+        "before": {
+          "name": "Grok 4.6 (xHigh)",
+          "base_model": "Grok 4.6",
+          "effort": "xhigh",
+          "organization": "xai",
+          "rank": 55,
+          "session_count": 20997
+        },
+        "after": {
+          "name": "Grok 4.6 (xHigh)",
+          "base_model": "Grok 4.6",
+          "effort": "xhigh",
+          "organization": "xai",
+          "rank": 55,
+          "session_count": 21042
+        }
+      },
+      {
+        "before": {
+          "name": "Grok 4.7 (xHigh)",
+          "base_model": "Grok 4.7",
+          "effort": "xhigh",
+          "organization": "xai",
+          "rank": 44,
+          "session_count": 13521
+        },
+        "after": {
+          "name": "Grok 4.7 (xHigh)",
+          "base_model": "Grok 4.7",
+          "effort": "xhigh",
+          "organization": "xai",
+          "rank": 41,
+          "session_count": 13586
+        }
+      },
+      {
+        "before": {
+          "name": "Hy3",
+          "base_model": "Hy3",
+          "effort": null,
+          "organization": "tencent",
+          "rank": 68,
+          "session_count": 38285
+        },
+        "after": {
+          "name": "Hy3",
+          "base_model": "Hy3",
+          "effort": null,
+          "organization": "tencent",
+          "rank": 64,
+          "session_count": 85535
+        }
+      },
+      {
+        "before": {
+          "name": "Hy4",
+          "base_model": "Hy4",
+          "effort": null,
+          "organization": "tencent",
+          "rank": 33,
+          "session_count": 38673
+        },
+        "after": {
+          "name": "Hy4",
+          "base_model": "Hy4",
+          "effort": null,
+          "organization": "tencent",
+          "rank": 32,
+          "session_count": 38538
+        }
+      },
+      {
+        "before": {
+          "name": "Hy4 Flash",
+          "base_model": "Hy4 Flash",
+          "effort": null,
+          "organization": "tencent",
+          "rank": 58,
+          "session_count": 13935
+        },
+        "after": {
+          "name": "Hy4 Flash",
+          "base_model": "Hy4 Flash",
+          "effort": null,
+          "organization": "tencent",
+          "rank": 59,
+          "session_count": 13889
+        }
+      },
+      {
+        "before": {
+          "name": "Inkling",
+          "base_model": "Inkling",
+          "effort": null,
+          "organization": "thinky",
+          "rank": 80,
+          "session_count": 22740
+        },
+        "after": {
+          "name": "Inkling",
+          "base_model": "Inkling",
+          "effort": null,
+          "organization": "thinky",
+          "rank": 81,
+          "session_count": 22703
+        }
+      },
+      {
+        "before": {
+          "name": "Inkling 2 Mini",
+          "base_model": "Inkling 2 Mini",
+          "effort": null,
+          "organization": "thinky",
+          "rank": 67,
+          "session_count": 12837
+        },
+        "after": {
+          "name": "Inkling 2 Mini",
+          "base_model": "Inkling 2 Mini",
+          "effort": null,
+          "organization": "thinky",
+          "rank": 69,
+          "session_count": 16886
+        }
+      },
+      {
+        "before": {
+          "name": "Inkling 2 Small",
+          "base_model": "Inkling 2 Small",
+          "effort": null,
+          "organization": "thinky",
+          "rank": 42,
+          "session_count": 50573
+        },
+        "after": {
+          "name": "Inkling 2 Small",
+          "base_model": "Inkling 2 Small",
+          "effort": null,
+          "organization": "thinky",
+          "rank": 44,
+          "session_count": 50395
+        }
+      },
+      {
+        "before": {
+          "name": "Inkling-Small",
+          "base_model": "Inkling-Small",
+          "effort": null,
+          "organization": "thinky",
+          "rank": 81,
+          "session_count": 10134
+        },
+        "after": {
+          "name": "Inkling-Small",
+          "base_model": "Inkling-Small",
+          "effort": null,
+          "organization": "thinky",
+          "rank": 82,
+          "session_count": 10199
+        }
+      },
+      {
+        "before": {
+          "name": "Kimi K3 (Max)",
+          "base_model": "Kimi K3",
+          "effort": "max",
+          "organization": "moonshot",
+          "rank": 46,
+          "session_count": 100324
+        },
+        "after": {
+          "name": "Kimi K3 (Max)",
+          "base_model": "Kimi K3",
+          "effort": "max",
+          "organization": "moonshot",
+          "rank": 46,
+          "session_count": 99784
+        }
+      },
+      {
+        "before": {
+          "name": "Kimi K3.1 Pro (Max)",
+          "base_model": "Kimi K3.1 Pro",
+          "effort": "max",
+          "organization": "moonshot",
+          "rank": 29,
+          "session_count": 21719
+        },
+        "after": {
+          "name": "Kimi K3.1 Pro (Max)",
+          "base_model": "Kimi K3.1 Pro",
+          "effort": "max",
+          "organization": "moonshot",
+          "rank": 29,
+          "session_count": 21625
+        }
+      },
+      {
+        "before": {
+          "name": "Kimi K3.2 Flash (Max)",
+          "base_model": "Kimi K3.2 Flash",
+          "effort": "max",
+          "organization": "moonshot",
+          "rank": 21,
+          "session_count": 6280
+        },
+        "after": {
+          "name": "Kimi K3.2 Flash (Max)",
+          "base_model": "Kimi K3.2 Flash",
+          "effort": "max",
+          "organization": "moonshot",
+          "rank": 19,
+          "session_count": 6159
+        }
+      },
+      {
+        "before": {
+          "name": "MiMo-V2.6-Flash",
+          "base_model": "MiMo-V2.6-Flash",
+          "effort": null,
+          "organization": "xiaomi",
+          "rank": 49,
+          "session_count": 164901
+        },
+        "after": {
+          "name": "MiMo-V2.6-Flash",
+          "base_model": "MiMo-V2.6-Flash",
+          "effort": null,
+          "organization": "xiaomi",
+          "rank": 52,
+          "session_count": 183113
+        }
+      },
+      {
+        "before": {
+          "name": "MiMo-V2.6-Pro",
+          "base_model": "MiMo-V2.6-Pro",
+          "effort": null,
+          "organization": "xiaomi",
+          "rank": 38,
+          "session_count": 81560
+        },
+        "after": {
+          "name": "MiMo-V2.6-Pro",
+          "base_model": "MiMo-V2.6-Pro",
+          "effort": null,
+          "organization": "xiaomi",
+          "rank": 40,
+          "session_count": 90240
+        }
+      },
+      {
+        "before": {
+          "name": "MiniMax-M3",
+          "base_model": "MiniMax-M3",
+          "effort": null,
+          "organization": "minimax",
+          "rank": 74,
+          "session_count": 25878
+        },
+        "after": {
+          "name": "MiniMax-M3",
+          "base_model": "MiniMax-M3",
+          "effort": null,
+          "organization": "minimax",
+          "rank": 73,
+          "session_count": 25979
+        }
+      },
+      {
+        "before": {
+          "name": "MiniMax-M3.1-Flash",
+          "base_model": "MiniMax-M3.1-Flash",
+          "effort": null,
+          "organization": "minimax",
+          "rank": 63,
+          "session_count": 14221
+        },
+        "after": {
+          "name": "MiniMax-M3.1-Flash",
+          "base_model": "MiniMax-M3.1-Flash",
+          "effort": null,
+          "organization": "minimax",
+          "rank": 63,
+          "session_count": 14869
+        }
+      },
+      {
+        "before": {
+          "name": "MiniMax-M4",
+          "base_model": "MiniMax-M4",
+          "effort": null,
+          "organization": "minimax",
+          "rank": 22,
+          "session_count": 21263
+        },
+        "after": {
+          "name": "MiniMax-M4",
+          "base_model": "MiniMax-M4",
+          "effort": null,
+          "organization": "minimax",
+          "rank": 20,
+          "session_count": 21069
+        }
+      },
+      {
+        "before": {
+          "name": "Mistral 5 Flash (max)",
+          "base_model": "Mistral 5 Flash",
+          "effort": "max",
+          "organization": "mistral",
+          "rank": 31,
+          "session_count": 9640
+        },
+        "after": {
+          "name": "Mistral 5 Flash (max)",
+          "base_model": "Mistral 5 Flash",
+          "effort": "max",
+          "organization": "mistral",
+          "rank": 31,
+          "session_count": 10230
+        }
+      },
+      {
+        "before": {
+          "name": "Mistral 5 Nano (max)",
+          "base_model": "Mistral 5 Nano",
+          "effort": "max",
+          "organization": "mistral",
+          "rank": 53,
+          "session_count": 13038
+        },
+        "after": {
+          "name": "Mistral 5 Nano (max)",
+          "base_model": "Mistral 5 Nano",
+          "effort": "max",
+          "organization": "mistral",
+          "rank": 50,
+          "session_count": 44910
+        }
+      },
+      {
+        "before": {
+          "name": "Mistral Large 4",
+          "base_model": "Mistral Large 4",
+          "effort": null,
+          "organization": "mistral",
+          "rank": 65,
+          "session_count": 7297
+        },
+        "after": {
+          "name": "Mistral Large 4",
+          "base_model": "Mistral Large 4",
+          "effort": null,
+          "organization": "mistral",
+          "rank": 67,
+          "session_count": 7399
+        }
+      },
+      {
+        "before": {
+          "name": "Mistral Medium 3.5",
+          "base_model": "Mistral Medium 3.5",
+          "effort": null,
+          "organization": "mistral",
+          "rank": 76,
+          "session_count": 9268
+        },
+        "after": {
+          "name": "Mistral Medium 3.5",
+          "base_model": "Mistral Medium 3.5",
+          "effort": null,
+          "organization": "mistral",
+          "rank": 77,
+          "session_count": 9384
+        }
+      },
+      {
+        "before": {
+          "name": "Muse Ember 1.0 (Max)",
+          "base_model": "Muse Ember 1.0",
+          "effort": "max",
+          "organization": "meta",
+          "rank": 41,
+          "session_count": 269307
+        },
+        "after": {
+          "name": "Muse Ember 1.0 (Max)",
+          "base_model": "Muse Ember 1.0",
+          "effort": "max",
+          "organization": "meta",
+          "rank": 38,
+          "session_count": 313909
+        }
+      },
+      {
+        "before": {
+          "name": "Muse Ember 1.1 (Max)",
+          "base_model": "Muse Ember 1.1",
+          "effort": "max",
+          "organization": "meta",
+          "rank": 51,
+          "session_count": 40730
+        },
+        "after": {
+          "name": "Muse Ember 1.1 (Max)",
+          "base_model": "Muse Ember 1.1",
+          "effort": "max",
+          "organization": "meta",
+          "rank": 49,
+          "session_count": 113135
+        }
+      },
+      {
+        "before": {
+          "name": "Muse Spark 1.2 (xHigh)",
+          "base_model": "Muse Spark 1.2",
+          "effort": "xhigh",
+          "organization": "meta",
+          "rank": 70,
+          "session_count": 39198
+        },
+        "after": {
+          "name": "Muse Spark 1.2 (xHigh)",
+          "base_model": "Muse Spark 1.2",
+          "effort": "xhigh",
+          "organization": "meta",
+          "rank": 71,
+          "session_count": 39271
+        }
+      },
+      {
+        "before": {
+          "name": "Muse Spark 1.3 (Max)",
+          "base_model": "Muse Spark 1.3",
+          "effort": "max",
+          "organization": "meta",
+          "rank": 36,
+          "session_count": 60496
+        },
+        "after": {
+          "name": "Muse Spark 1.3 (Max)",
+          "base_model": "Muse Spark 1.3",
+          "effort": "max",
+          "organization": "meta",
+          "rank": 37,
+          "session_count": 60512
+        }
+      },
+      {
+        "before": {
+          "name": "Muse Wonder (Max)",
+          "base_model": "Muse Wonder",
+          "effort": "max",
+          "organization": "meta",
+          "rank": 35,
+          "session_count": 14368
+        },
+        "after": {
+          "name": "Muse Wonder (Max)",
+          "base_model": "Muse Wonder",
+          "effort": "max",
+          "organization": "meta",
+          "rank": 35,
+          "session_count": 14439
+        }
+      },
+      {
+        "before": {
+          "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+          "base_model": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+          "effort": null,
+          "organization": "nvidia",
+          "rank": 77,
+          "session_count": 52736
+        },
+        "after": {
+          "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+          "base_model": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+          "effort": null,
+          "organization": "nvidia",
+          "rank": 78,
+          "session_count": 52564
+        }
+      },
+      {
+        "before": {
+          "name": "Nemotron 3 Ultra",
+          "base_model": "Nemotron 3 Ultra",
+          "effort": null,
+          "organization": "nvidia",
+          "rank": 78,
+          "session_count": 5208
+        },
+        "after": {
+          "name": "Nemotron 3 Ultra",
+          "base_model": "Nemotron 3 Ultra",
+          "effort": null,
+          "organization": "nvidia",
+          "rank": 79,
+          "session_count": 5192
+        }
+      },
+      {
+        "before": {
+          "name": "Qwen3.7-Max",
+          "base_model": "Qwen3.7-Max",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 71,
+          "session_count": 24528
+        },
+        "after": {
+          "name": "Qwen3.7-Max",
+          "base_model": "Qwen3.7-Max",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 74,
+          "session_count": 24591
+        }
+      },
+      {
+        "before": {
+          "name": "Qwen3.7-Plus",
+          "base_model": "Qwen3.7-Plus",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 72,
+          "session_count": 14801
+        },
+        "after": {
+          "name": "Qwen3.7-Plus",
+          "base_model": "Qwen3.7-Plus",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 72,
+          "session_count": 15020
+        }
+      },
+      {
+        "before": {
+          "name": "Qwen3.8-27B",
+          "base_model": "Qwen3.8-27B",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 64,
+          "session_count": 43806
+        },
+        "after": {
+          "name": "Qwen3.8-27B",
+          "base_model": "Qwen3.8-27B",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 65,
+          "session_count": 43659
+        }
+      },
+      {
+        "before": {
+          "name": "Qwen3.8-Flash-Next",
+          "base_model": "Qwen3.8-Flash-Next",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 59,
+          "session_count": 73510
+        },
+        "after": {
+          "name": "Qwen3.8-Flash-Next",
+          "base_model": "Qwen3.8-Flash-Next",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 57,
+          "session_count": 75577
+        }
+      },
+      {
+        "before": {
+          "name": "Qwen3.8-Max",
+          "base_model": "Qwen3.8-Max",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 45,
+          "session_count": 59477
+        },
+        "after": {
+          "name": "Qwen3.8-Max",
+          "base_model": "Qwen3.8-Max",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 45,
+          "session_count": 59271
+        }
+      },
+      {
+        "before": {
+          "name": "Qwen4-35B-A3B",
+          "base_model": "Qwen4-35B-A3B",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 50,
+          "session_count": 9346
+        },
+        "after": {
+          "name": "Qwen4-35B-A3B",
+          "base_model": "Qwen4-35B-A3B",
+          "effort": null,
+          "organization": "alibaba",
+          "rank": 51,
+          "session_count": 9321
+        }
+      },
+      {
+        "before": {
+          "name": "Qwen4-Max (xHigh)",
+          "base_model": "Qwen4-Max",
+          "effort": "xhigh",
+          "organization": "alibaba",
+          "rank": 28,
+          "session_count": 15506
+        },
+        "after": {
+          "name": "Qwen4-Max (xHigh)",
+          "base_model": "Qwen4-Max",
+          "effort": "xhigh",
+          "organization": "alibaba",
+          "rank": 28,
+          "session_count": 15451
+        }
+      },
+      {
+        "before": {
+          "name": "Solar Pro 4",
+          "base_model": "Solar Pro 4",
+          "effort": null,
+          "organization": "upstage",
+          "rank": 79,
+          "session_count": 8522
+        },
+        "after": {
+          "name": "Solar Pro 4",
+          "base_model": "Solar Pro 4",
+          "effort": null,
+          "organization": "upstage",
+          "rank": 80,
+          "session_count": 8639
+        }
+      },
+      {
+        "before": {
+          "name": "Spark-X2.6",
+          "base_model": "Spark-X2.6",
+          "effort": null,
+          "organization": "synlan",
+          "rank": 75,
+          "session_count": 21217
+        },
+        "after": {
+          "name": "Spark-X2.6",
+          "base_model": "Spark-X2.6",
+          "effort": null,
+          "organization": "synlan",
+          "rank": 76,
+          "session_count": 28437
+        }
+      },
+      {
+        "before": {
+          "name": "Step 5 Preview",
+          "base_model": "Step 5 Preview",
+          "effort": null,
+          "organization": "stepfun",
+          "rank": 62,
+          "session_count": 12359
+        },
+        "after": {
+          "name": "Step 5 Preview",
+          "base_model": "Step 5 Preview",
+          "effort": null,
+          "organization": "stepfun",
+          "rank": 62,
+          "session_count": 12337
+        }
+      }
+    ]
+  }
+]
