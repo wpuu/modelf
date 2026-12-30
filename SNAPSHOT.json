@@ -1,9 +1,9 @@
 {
   "source": "https://github.com/Ikaleio/dubias.git",
   "branch": "main",
-  "commit": "e3471e071e1ae6ba4d73625c12ac9ed60387ce4a",
-  "tree": "d0dd22f700fa0a2b5cbddb40fbda79675b307329",
-  "synced_at": "2026-12-30T06:44:11.003045+00:00",
+  "commit": "4c8cc81a3c9ca58a08b5129bd63ec5dfa2a5718c",
+  "tree": "f7a5eda5534525446a73a5d98aeb9549213242c0",
+  "synced_at": "2026-12-30T23:55:58.173411+00:00",
   "binding": {
     "reference_sha256": "c336b7a51751903e2d43523a4e265e58aed0395609ccd98fbd47089da03d2a93",
     "model_ids": [
@@ -1402,8 +1402,8 @@
       "size": 2408
     },
     "web/src/components/sponsor-link.tsx": {
-      "sha256": "e5f4a82d0c0c22b712f6c0520e8102d703f5fb6264fb3ae66d79f32ed29df1ef",
-      "size": 1525
+      "sha256": "ecd91e62e1259a8bc7abb8e4a48bbbf95f80ac2c1ba9a10ac364238ce9a6550a",
+      "size": 1522
     },
     "web/src/components/star-prompt.tsx": {
       "sha256": "389fb32fb08faf8bf9de426ba7748b4bfef78aa744fd7db5009e70089d45a5f1",
