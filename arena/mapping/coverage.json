@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "dubias_commit": "faad7e4c3a79715b81864e075ca0a0aa17c3681a",
-  "reference_sha256": "aa72b5b2c08c9b4637e34e31c10faa66b0e561526f02af40928d7817314ba168",
+  "dubias_commit": "e3471e071e1ae6ba4d73625c12ac9ed60387ce4a",
+  "reference_sha256": "c336b7a51751903e2d43523a4e265e58aed0395609ccd98fbd47089da03d2a93",
   "summary": {
     "configurations": 82,
     "base_models": 75,
@@ -271,7 +271,7 @@
       "mapping": "exact",
       "shared_label": null,
       "reference_efforts": {
-        "low": 36,
+        "low": 72,
         "max": 36,
         "xhigh": 36
       },
