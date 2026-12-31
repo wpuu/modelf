@@ -47,7 +47,8 @@ version: 2026-12-26
 - [SHOULD] 使用 `fp-page`。首屏自上而下：页头（唯一的 h1，右侧为 `Segmented` 模式切换，两者之间可以放新增模型列表）、紧凑的提示条 `fp-cli-panel`、可选的整行配置卡片、卡片网格 `fp-grid-samples`、操作行 `fp-detect-footer`。
 - [SHOULD] 新增模型列表 `RecentModels` 不加外框：行首为 16px primary `Sparkles` 加 `text-body` font-medium 标题，其后是一组 `ModelChip`，间隔 8px。小方块内依次为 14px `BrandIcon`（`web/src/lib/brand-logos.ts` 没有对应标识时省略）、模型名（单行省略）和 `text-meta` muted 的“几天前”，完整日期放在 `title`。1280px 起列表放在 h1 与模式切换之间、三者垂直居中；1280px 以下单独排在页头下一行，左边缘与 h1 对齐。列表只占一行：放不下的小方块从列表末尾起整块隐藏（`invisible`，不可聚焦），不换行，也不越过模式切换；第一个小方块单独放不下时，模型名单行省略。没有条目时不显示。（来源：2026-11-07 用户要求在网页加一条小横幅展示最近加入样本库的模型，整行卡片样式显得空，选定标题右侧的小方块；2026-11-08 用户要求标签太多时挤掉旧的。）
 - [SHOULD] 赞助文字 `SponsorLink`（`fp-highlight-link`）使用与所在位置相同的字号和字重，颜色取 `link-highlight`。悬停加 2px 偏移的下划线，保持纯文本样式和赞助方原文。结果区放在 `text-body` 说明句右端，右缘与候选列表对齐，放不下时换到说明句下方。
-- [SHOULD] 提示条把 CLI 说明和命令排为一组，把赞助文字和文档链接排为另一组 `fp-cli-resources`。1280px 起，两组放得下时同排，第二组靠右。1280px 以下，第二组整体换行，赞助文字靠左，文档链接靠右。赞助文字放不下时在左侧换行，文档链接保持同排，两侧至少相隔 24px，640px 以下相隔 12px。
+- [SHOULD] 提示条把 CLI 说明和命令排为一组，把赞助文字和文档链接排为另一组 `fp-cli-resources`。1280px 起，两组放得下时同排，第二组靠右。1280px 以下，第二组整体换行，赞助文字靠左，文档链接靠右。赞助文字放不下时在左侧换行，文档链接保持同排，两侧至少相隔 24px。640px 以下隐藏 CLI 说明和命令，改为两行：标题与靠右的文档链接、赞助文字。
+- [SHOULD] 自有项目条 `MonoizeStrip` 紧贴在提示条下方，间隔 8px，沿用 `fp-cli-panel` 的外观。任何宽度都只占一行，整行可点击：依次为 20px 宽的项目标识、muted 引导语、font-medium 标题、muted 介绍，右侧为 primary 链接文字和箭头。1280px 以下隐藏介绍，768px 以下隐藏引导语，640px 以下只留标识、标题和箭头。不使用 `link-highlight`，以便与赞助文字区分。
 - [SHOULD] 命令片段用 `fp-cli-command`，可执行名和参数为 primary 600 字重。点击命令复制全文并用 toast 反馈。`fp-cli-links` 依次放 CLI 用法和 SDK 文档两个 primary 文字链接，间隔 12px。
 - [SHOULD] 卡片网格 1024px 起为三列等宽，1024px 以下为一列。
 - [SHOULD] 输入卡片 `SampleCard` 自上而下：标题行（`text-card-title` 编号标题、状态徽标、更多菜单）、参考原文（默认显示四行，可展开全文）、输入区、底部 `text-meta` 计数。
@@ -59,6 +60,7 @@ version: 2026-12-26
 - [SHOULD] 结果状态：卡片网格收为一行摘要条 `SampleStrip`；点击一项在摘要条下方展开它的详情，一次只展开一项；再次点击该项或点详情右上角的“收起”关闭。640px 以下摘要条隐藏计数，不缩小文字。
 - [MUST] 计算要等检测器下载时明确说明：计算状态行改为两行，上行依次为 `PixelSpinner`、`text-body` muted 的“正在等待检测器下载完成”、行尾 `text-meta` 已下载量；下行是整行 `ProgressCells`。主按钮文字改为“等待检测器”，后接 `percent` 格式的进度。下载完成后恢复为普通计算状态行。（来源：2026-10-11 用户要求检测器阻塞计算时明确显示，检测按钮也要显示。）
 - [SHOULD] 结果区 `ResultPanel` 自上而下：`text-section-title` 区块标题、摘要卡片、整行警告、`text-body` muted 说明（行尾为赞助文字）、候选列表、限制说明。区块间隔 24px。
+- [SHOULD] 结果出现时，区块标题不在屏幕上半部分就直接定位到标题，标题距顶栏 24px，不做滚动动画。
 - [SHOULD] 摘要卡片分左右两栏。左栏依次为 `text-meta` 标签、`text-display` 名称（`overflow-wrap:anywhere`）、`text-body` muted 次级信息，名称旁放 `logo` 像素标识。右栏右对齐，依次为 `text-display-number` 主百分比、`text-meta` 标签和来源行，整组相对卡片垂直居中。窄屏保留两栏，名称和来源可以换行。两栏之间放 96px 的本次样本色图 `fp-result-palette`，由已采纳的回答计算，结果出来后单独加载，加载失败时不显示；640px 以下隐藏。
 - [SHOULD] 候选列表放在一张 `fp-card` 里，每行用 `fp-result-row`：24px 序号列、名称列（font-medium）、120px 次要标签列（muted，单行省略）、`ConfidenceBar`、64px 右对齐百分比列，最小行高 48px，行间 1px 分隔线。默认显示前 8 行，末行用 ghost 小按钮展开全部。
 - [SHOULD] 768px 以下候选行改为序号、名称、百分比三列，置信度条移到第二行，隐藏次要标签列。
