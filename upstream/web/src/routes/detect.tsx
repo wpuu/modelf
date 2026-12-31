@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Copy, Loader2, MoreVertical, RefreshCw, Star, Terminal } from 'lucide-react'
+import { ArrowUpRight, Copy, Download, Loader2, MoreVertical, RefreshCw, Star, Terminal } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -21,14 +21,16 @@ import { TokenizerCard, TokenizerDetails, TokenizerStripButton } from '@/compone
 import { useI18n } from '@/i18n'
 import * as client from '@/lib/client'
 import { configComplete, useApiConfig, type WebApiConfig } from '@/lib/config'
-import { describeError } from '@/lib/errors'
+import { describeError, redactSecrets } from '@/lib/errors'
 import { exportResultImage } from '@/lib/export-image'
+import { resultWarnings } from '@/lib/result-confidence'
 import { useMotionPreset } from '@/lib/motion'
 import { useModelMatchCelebration } from '@/lib/use-model-match-celebration'
 import { trackDetection, trackEvent } from '@/lib/telemetry'
 import { apiEffortLabel, apiHostname, apiStatsEnabled } from '@/lib/detection-stats'
 import { SITE_PROXY } from '@/lib/route'
 import { useTokenizerProbe } from '@/lib/use-tokenizer-probe'
+import { useHistoryRecorder } from '@/lib/detection-history'
 import { useConnectionRoute } from '@/lib/use-connection-route'
 import { docsHref } from '@/lib/docs'
 import { markStarVisited, REPOSITORY_URL, starPromptAllowed } from '@/lib/star'
@@ -44,23 +46,21 @@ type Expanded = number | 'tokenizer' | null
 const idle = (): SampleUI => ({ text: '', state: 'idle' })
 const cliCommand = 'bunx lmfpd@latest --help'
 const MotionRefresh = motion.create(RefreshCw)
+const replayModel = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('replay') : null
 
 function safeError(message: string | undefined, key: string): string | undefined {
   if (!message) return undefined
-  const redacted = key ? message.replaceAll(key, '[REDACTED]') : message
-  return redactPrivateMetadata(redacted
-    .replace(/\b(?:Bearer|Basic)\s+[^\s"',;]+/gi, '[REDACTED]')
-    .replace(/\bsk-[\w-]+/g, '[REDACTED]')
-    .replace(/((?:api[_-]?key|authorization|access_token|refresh_token)["']?\s*[:=]\s*["']?)[^\s"',;}]+/gi, '$1[REDACTED]'))
+  return redactPrivateMetadata(redactSecrets(message, key))
 }
 
 export default function DetectRoute() {
   const i18n = useI18n()
   const { t, percent } = i18n
   const { snappy, smooth, reduced } = useMotionPreset()
-  const active = useLocation().pathname === '/'
+  const { pathname } = useLocation()
+  const active = pathname === '/'
   const [params, setParams] = useSearchParams()
-  const [mode, setMode] = useState<Mode>(() => params.get('mode') === 'api' ? 'api' : 'manual')
+  const [mode, setMode] = useState<Mode>(() => params.get('mode') === 'api' || replayModel ? 'api' : 'manual')
   useEffect(() => {
     if (active && (params.get('mode') === 'api') !== (mode === 'api')) {
       setParams(mode === 'api' ? { mode: 'api' } : {}, { replace: true })
@@ -75,7 +75,11 @@ export default function DetectRoute() {
   const [challenges, setChallenges] = useState<Challenge[]>(() => client.generateChallenges(3))
   const [samples, setSamples] = useState<SampleUI[]>(() => [idle(), idle(), idle()])
   const [computing, setComputing] = useState(false)
-  const [result, setResult] = useState<Analysis | null>(null)
+  const [detection, setResult] = useState<{ result: Analysis; anomalous: number[] } | null>(null)
+  const result = detection?.result ?? null
+  const anomalous = detection?.anomalous ?? []
+  const saveHistory = useHistoryRecorder(result, tokenizer.session)
+  const warnings = result ? resultWarnings(result, anomalous) : undefined
   /** Palette of the answers behind `result`; it arrives after the result and stays null when it cannot be drawn. */
   const [palette, setPalette] = useState<string[] | null>(null)
   const [resultModel, setResultModel] = useState<string | null>(null)
@@ -86,7 +90,7 @@ export default function DetectRoute() {
   /** Turns the rotate icon half a turn per rotation. */
   const [rotations, setRotations] = useState(0)
   const askedStar = useRef(false)
-  const [config, update, profileManager] = useApiConfig(() => toast.error(t('api.profileStorageFailed')))
+  const [config, update, profileManager] = useApiConfig(() => toast.error(t('api.profileStorageFailed')), replayModel)
   const previousProfileId = useRef(profileManager.activeId)
   const [apiConfigOpen, setApiConfigOpen] = useState(() => !configComplete(config))
   const apiConfigRef = useRef<HTMLDivElement>(null)
@@ -160,11 +164,11 @@ export default function DetectRoute() {
   }
 
   useEffect(() => {
-    if (!active) {
-      stop()
-      setErrorDetail(null)
-    }
-  }, [active])
+    if (pathname === '/') return
+    // Looking up a previous result should not cancel the current run.
+    if (pathname !== '/history') stop()
+    setErrorDetail(null)
+  }, [pathname])
 
   /** Opens the API configuration and focuses the first missing field. Returns whether the configuration is usable. */
   function requireConfig(requestConfig: WebApiConfig) {
@@ -291,7 +295,9 @@ export default function DetectRoute() {
     const token = {}
     verifying.current = token
     const run = ++generation.current
-    const outputs = samplesRef.current.map((sample, i) => ({ text: sample.text, expected_count: challengesRef.current[i].expected_count }))
+    const prompts = challengesRef.current
+    const replies = samplesRef.current
+    const outputs = replies.map((sample, i) => ({ text: sample.text, expected_count: prompts[i].expected_count }))
     setComputing(true)
     setExpanded(null)
     setPalette(null)
@@ -301,7 +307,16 @@ export default function DetectRoute() {
       if (!mounted.current || verifying.current !== token) return
       const model = mode === 'api' ? config.model : null
       setResultModel(model)
-      setResult(analysis)
+      const anomalies = anomalousSamples(outputs.map((output, i) => analysis.diagnostics[i]?.accepted ? output.text : ''))
+      setResult({ result: analysis, anomalous: anomalies })
+      const requests = mode === 'api' ? sampled.current.filter((request, i): request is WebApiConfig =>
+        !!request && !!outputs[i].text.trim() && replies[i].state !== 'idle') : []
+      const savedSamples = prompts.map((challenge, i) => ({
+        ...challenge,
+        text: redactSecrets(replies[i].text, sampled.current[i]?.apiKey ?? config.apiKey),
+        capped: replies[i].state === 'capped',
+      }))
+      const savePalette = saveHistory({ result: analysis, mode, anomalous: anomalies, samples: savedSamples }, requests)
       if (model) {
         const origin = sampledOrigin(analysis)
         if (origin) void trackDetection(model, analysis, origin)
@@ -311,6 +326,7 @@ export default function DetectRoute() {
       setPoll(null)
       // The palette only illustrates the result; a failed download leaves it out without delaying the ranking.
       client.answerPalette(outputs, analysis).then(cells => {
+        if (cells) savePalette(cells)
         if (mounted.current && generation.current === run) setPalette(cells)
       }, () => {})
     } catch (error) {
@@ -385,15 +401,8 @@ export default function DetectRoute() {
 
   async function saveImage() {
     if (!result) return
-    try { await exportResultImage(result, palette, i18n); if (mounted.current) toastWithStar(t('detect.imageSaved'), t('detect.starAfterImage'), 'success') }
+    try { await exportResultImage(result, palette, i18n, warnings); if (mounted.current) toastWithStar(t('detect.imageSaved'), t('detect.starAfterImage'), 'success') }
     catch { if (mounted.current) toast.error(t('detect.imageFailed')) }
-  }
-
-  /** The JSON carries the settled probe on screen as reference information next to the number-only candidates. */
-  function exportJson(analysis: Analysis) {
-    const { phase: probePhase, bank: probeBank, run, startedAt, config: probeConfig } = tokenizer.session
-    const probe = probeShown && probePhase === 'result' && probeBank && run ? { run, bank: probeBank, startedAt, model: probeConfig?.model.trim() ?? '' } : undefined
-    client.exportAnalysis(analysis, probe)
   }
 
   async function copyCliCommand() {
@@ -407,9 +416,6 @@ export default function DetectRoute() {
 
   const emptyIndexes = samples.map((s, i) => (s.text.trim() ? -1 : i)).filter(i => i >= 0)
   const showStrip = phase === 'computing' || phase === 'result'
-  const anomalous = phase === 'result' && result
-    ? anomalousSamples(samples.map((sample, i) => result.diagnostics[i]?.accepted ? sample.text : ''))
-    : []
   const showProbeError = (detail: string) => setErrorDetail(safeError(detail, tokenizer.session.config?.apiKey ?? config.apiKey) ?? '')
   // The probe bills requests, so it can be stopped in every phase; while sampling, the action bar's Stop covers it.
   const stopProbe = tokenizer.busy && <Button variant="outline" className="h-9" onClick={tokenizer.stop}>{t('tokenizer.stop')}</Button>
@@ -564,7 +570,7 @@ export default function DetectRoute() {
           <PixelShader effect="scan" cell={3} className="h-6 min-w-0 flex-1 text-muted-foreground/60" />
         </div>
       ))}
-      {phase === 'result' && result && <ResultPanel result={result} palette={palette} anomalous={anomalous} mode={mode} onReplacePrompts={() => replacePrompts(anomalous)} />}
+      {phase === 'result' && result && <ResultPanel result={result} palette={palette} warnings={warnings} mode={mode} onReplacePrompts={() => replacePrompts(anomalous)} />}
 
       <div className="fp-detect-footer">
         <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className="fp-star-link" onClick={markStarVisited}>
@@ -572,13 +578,21 @@ export default function DetectRoute() {
           {t('detect.starRequest')}
         </a>
         <div className="fp-actionbar">
+          {phase === 'result' && result && (
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="ghost" size="icon-lg" aria-label={t('detect.more')} title={t('detect.more')} />}><MoreVertical /></DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuGroup>
+                  <DropdownMenuItem onClick={() => client.exportAnalysis(result, warnings, probeShown ? client.resultTokenizer(tokenizer.session) : undefined)}>
+                    <Download />{t('detect.exportJson')}
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
           {phase === 'result' ? (
             <>
               {stopProbe}
-              {result && <DropdownMenu>
-                <DropdownMenuTrigger render={<Button variant="ghost" size="icon-lg" aria-label={t('detect.more')} />}><MoreVertical /></DropdownMenuTrigger>
-                <DropdownMenuContent align="end"><DropdownMenuGroup><DropdownMenuItem onClick={() => exportJson(result)}>{t('detect.exportJson')}</DropdownMenuItem></DropdownMenuGroup></DropdownMenuContent>
-              </DropdownMenu>}
               {result && result.results.length > 0 && <Button variant="outline" className="h-9" onClick={saveImage}>{t('detect.saveImage')}</Button>}
               <Button className="h-9" onClick={restartAfterResult}>{t('detect.restart')}</Button>
             </>

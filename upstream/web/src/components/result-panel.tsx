@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { motion, useMotionValueEvent, useSpring } from 'framer-motion'
 import { Info, TriangleAlert } from 'lucide-react'
@@ -6,13 +6,15 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { FingerprintPalette } from '@/components/fingerprint-palette'
 import { PixelShader } from '@/components/pixel-shader'
+import { ReplayWarning } from '@/components/replay-warning'
 import { SponsorLink } from '@/components/sponsor-link'
 import type { Mode } from '@/components/sample-card'
 import { useI18n } from '@/i18n'
 import { brandLogos } from '@/lib/brand-logos'
 import { listItem, listStagger, spring as motionSpring, useMotionPreset } from '@/lib/motion'
-import { NORMAL_CONFIDENCE_THRESHOLD } from '@/lib/result-confidence'
+import { isUnscorable, type ResultWarnings } from '@/lib/result-confidence'
 import type { Analysis } from '@lmfpd/shared/types'
+import { exactReplay } from '@lmfpd/shared/replay'
 
 const VISIBLE = 8
 // gpt-6.1-sol shares this fingerprint identity; the result explains why they cannot be separated.
@@ -39,16 +41,17 @@ export function ConfidenceBar({ value }: { value: number | null }) {
   )
 }
 
-export function ResultPanel({ result, palette, anomalous, mode, onReplacePrompts }: { result: Analysis; palette: string[] | null; anomalous: number[]; mode: Mode; onReplacePrompts: () => void }) {
+export function ResultPanel({ result, palette, warnings, mode, onReplacePrompts }: { result: Analysis; palette: string[] | null; warnings: ResultWarnings; mode: Mode; onReplacePrompts?: () => void }) {
+  const titleId = useId()
   const { t, percent } = useI18n()
   const [all, setAll] = useState(false)
   const { reduced } = useMotionPreset()
   const notModel = result.decision === 'not_model'
-  const unscorable = notModel || result.decision === 'unscorable' || result.results.length === 0
+  const unscorable = isUnscorable(result)
+  const sampleNumbers = warnings?.anomalous_samples
   const top = result.results[0]
   const logo = top && brandLogos[top.family]
   const topConfidence = top?.probability ?? null
-  const lowConfidence = !unscorable && topConfidence !== null && topConfidence < NORMAL_CONFIDENCE_THRESHOLD
   const hasScores = result.results.some(r => r.probability !== null)
   const rows = all ? result.results : result.results.slice(0, VISIBLE)
   const section = useRef<HTMLElement>(null)
@@ -56,19 +59,20 @@ export function ResultPanel({ result, palette, anomalous, mode, onReplacePrompts
   // The samples collapse when verification starts, so a page scrolled down to them would open below the result.
   useLayoutEffect(() => {
     const el = section.current!
+    if (el.closest('[role="dialog"]')) return
     const { top } = el.getBoundingClientRect()
     if (top < parseFloat(getComputedStyle(el).scrollMarginTop) || top > window.innerHeight / 2) el.scrollIntoView()
   }, [])
 
   return (
-    <section ref={section} className="flex scroll-mt-[calc(var(--fp-topbar-height)+1.5rem)] flex-col gap-6" aria-labelledby="result-title">
-      <h2 id="result-title" className="text-section-title">{t('detect.result')}</h2>
+    <section ref={section} className="flex scroll-mt-[calc(var(--fp-topbar-height)+1.5rem)] flex-col gap-6" aria-labelledby={titleId}>
+      <h2 id={titleId} className="text-section-title">{t('detect.result')}</h2>
       <div className="fp-card flex flex-col gap-1 overflow-hidden p-4">
         {unscorable ? (
           <>
             <span className="text-meta text-muted-foreground">{t('detect.result')}</span>
             <span className="text-display">{t(notModel ? 'detect.notModel' : 'detect.unscorable')}</span>
-            <span className="text-body text-muted-foreground">{notModel ? t(anomalous.length ? 'detect.notModelPromptBody' : 'detect.notModelBody') : t('detect.unscorableBody', { used: result.used_outputs })}</span>
+            <span className="text-body text-muted-foreground">{notModel ? t(sampleNumbers ? 'detect.notModelPromptBody' : 'detect.notModelBody') : t('detect.unscorableBody', { used: result.used_outputs })}</span>
             <PixelShader effect="static" className="mt-3 h-16 w-full rounded-lg text-muted-foreground/40" />
           </>
         ) : (
@@ -96,17 +100,18 @@ export function ResultPanel({ result, palette, anomalous, mode, onReplacePrompts
           </div>
         )}
       </div>
-      {anomalous.length > 0 && (
+      {warnings?.replay && <ReplayWarning replay={warnings.replay} />}
+      {sampleNumbers && (
         <Alert variant="warning" className="p-4">
           <TriangleAlert aria-hidden="true" />
-          <AlertTitle>{t('detect.anomalousSamples', { samples: anomalous.map(i => i + 1).join(', ') })}</AlertTitle>
-          <AlertDescription>{t('detect.anomalousHelp')}</AlertDescription>
-          <div className="col-start-2 mt-3">
+          <AlertTitle>{t('detect.anomalousSamples', { samples: sampleNumbers.join(', ') })}</AlertTitle>
+          {onReplacePrompts && <AlertDescription>{t('detect.anomalousHelp')}</AlertDescription>}
+          {onReplacePrompts && <div className="col-start-2 mt-3">
             <Button variant="outline" size="sm" onClick={onReplacePrompts}>{t(mode === 'api' ? 'detect.anomalousReplace' : 'detect.anomalousReplaceManual')}</Button>
-          </div>
+          </div>}
         </Alert>
       )}
-      {lowConfidence && (
+      {warnings?.low_confidence && (
         <Alert variant="warning" className="p-4">
           <TriangleAlert aria-hidden="true" />
           <AlertTitle>{t('detect.lowConfidence')}</AlertTitle>
@@ -121,8 +126,9 @@ export function ResultPanel({ result, palette, anomalous, mode, onReplacePrompts
       )}
       {!unscorable && (
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-body">
-          <p className="text-muted-foreground">{result.used_outputs < 3 ? t('detect.partialNote', { n: result.used_outputs }) : t('detect.rankingNote')}</p>
-          <SponsorLink slot="result" />
+          <p className="text-muted-foreground">{exactReplay(result.replay) ? t('replay.noConfidence')
+            : result.used_outputs < 3 ? t('detect.partialNote', { n: result.used_outputs }) : t('detect.rankingNote')}</p>
+          {onReplacePrompts && <SponsorLink slot="result" />}
         </div>
       )}
       {!unscorable && (

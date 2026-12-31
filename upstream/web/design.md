@@ -1,7 +1,7 @@
 ---
 name: dubias-design
 description: 用于 Dubias 的网页工具界面（多卡片工作台、数据长列表、主从浏览）、文档站长文页、浏览器导出的结果图片和链接预览图。读者是逐条核对数字、标识符和百分比的技术用户；目标是中性灰阶表面、单一蓝色强调、像素指纹装饰和无回弹弹簧动效，中英文混排，浅色与深色主题。
-version: 2026-12-26
+version: 2026-12-31.4
 ---
 
 ## 1. 范围与优先级
@@ -34,7 +34,7 @@ version: 2026-12-26
 - [MUST] 768px 以下，顶栏右侧的图标按钮（仓库入口除外）至少 44×44px；Star 入口在这一宽度去掉边框和底色，只保留 `star` 色图标。
 - [MUST] 品牌标识 `fp-brand`：左侧 32px 像素指纹 `fp-brand-mark`（muted-foreground），右侧两行文字，上行 `fp-brand-title`，下行 `fp-brand-byline`。
 - [SHOULD] 检测站顶栏左栏 `fp-topbar-start` 依次放品牌标识和检测器下载进度 `DetectorProgress`，间隔 16px。下载开始 300ms 后仍未完成才显示进度，缓存命中时不显示。1280px 起：94px 宽的 `ProgressCells`，后接 `text-meta` muted 文字“检测器 已下载 / 总量 MB”。完成后格子全满，后接 success 色 `CircleCheck` 和“检测器已就绪”，1.6 秒后淡出。失败时去掉格子，显示 destructive 色 `CircleAlert`、失败文字和 ghost `xs` 重试按钮。1280px 以下，进度改为顶栏上边缘的 2px muted-foreground 横线，按已下载比例 `scaleX`；失败时不显示。检查方法：1280px 下各语言的加载、就绪、失败三种状态，进度右缘都在主导航左缘以左。（来源：2026-10-11 用户要求进入网页时在品牌旁异步显示检测器下载进度。）
-- [SHOULD] 当前导航项用 2px primary 下划线 `fp-nav-indicator` 标出，下划线只在导航容器内横移。指向另一个站点的导航项是普通整页链接，不参与下划线动画。
+- [SHOULD] 主导航依次为「检测」「历史」「样本库」「文档」。当前导航项用 2px primary 下划线 `fp-nav-indicator` 标出，下划线只在导航容器内横移。指向另一个站点的导航项是普通整页链接，不参与下划线动画。
 - [MUST] 主题菜单是“浅色 / 深色 / 跟随系统”三项单选，标出当前项，默认跟随系统；切换主题或语言不清除页面上已输入的内容。
 - [SHOULD] 顶栏右侧图标：仓库入口用 lucide `GitBranch`，Star 入口用填充的 `Star`，语言切换用 `Languages`，主题按钮显示当前选项对应的 `Sun`、`Moon` 或 `Monitor`；图标 16px，按钮带可读名称。
 - [MUST] 页脚居中，使用 `text-meta` muted 文字，不放像素装饰。
@@ -67,6 +67,7 @@ version: 2026-12-26
 - [MUST] 置信度不可用时显示破折号或“不可用”，不显示 0%，也不画空置信度条（该行加 `data-unscored`）。
 - [SHOULD] 结果区操作：主操作在右，次要操作在左，低频操作收进更多菜单。
 - [SHOULD] 需要警示的卡片和它的详情使用 `fp-card[data-warning]`：只换 warning 描边，不铺底色，卡片标题旁加警告图标；结果区同时用 `Alert variant="warning"` 说明原因，并排在其他警告之前。
+- [SHOULD] 重放警告用 `ReplayWarning` 复用 `Alert variant="warning"`。标题行右侧是「比对详情」折叠按钮，正文用一句话说明影响。展开后分行列出证据，行间用 1px 分隔线。窄屏按钮的触控区域不覆盖正文。
 - [SHOULD] 可折叠配置卡片 `ApiConfigPanel`：收起时为一行 48px 等宽摘要 `fp-api-summary`，长值单行省略，完整值放在 `title`，不显示密钥；展开后为表单，桌面两列，窄屏一列。展开和收起用 220ms 高度与透明度过渡，摘要位置不动。
 - [SHOULD] 表单中的开关组之后用分隔线开始下一组。`Segmented` 下方用一行 `text-meta` muted 文字，只说明当前选中的选项。
 - [SHOULD] `Segmented` 选项可以在文字前放 16px 图标（`icon`），在文字后放推荐标记 `RecommendMark`（`recommended`，传字符串时作为标记文字）。（来源：2026-10-06 用户要求为推荐选项加标记。）
@@ -97,6 +98,12 @@ version: 2026-12-26
 - [SHOULD] 768px 以下改为 `fp-card` 里的两层信息列表：每项是一个整块链接，最小高 56px，左右内边距 16px、上下 8px，项之间 1px 分隔线，悬停为 muted 底色，焦点为内收 2px ring 轮廓。第一层是 `text-body` font-medium 名称，第二层是 `text-meta` muted 的次要信息，两层间隔 4px；长名称和标识符换行，不压缩字号。
 - [SHOULD] 名称是真实链接；桌面上整行普通点击进入详情，键盘聚焦行时整行显示 muted 底色。
 - [SHOULD] 载入时显示 `blocks` 骨架；载入失败显示 `static`（destructive/35）和重试按钮；没有数据和搜索无结果分别用 `Empty` 显示。
+
+### 检测历史
+
+- [SHOULD] 沿用 `fp-page-wide`。页头左侧为标题和 muted 数量，清空操作靠右，说明文字在下一行。列表占满内容宽度，随页面一起滚动。
+- [SHOULD] 列表放在同一张 `fp-card` 内，行间用 1px 分隔线。每行先放静态指纹色图，第一候选和置信度相邻，用 `text-card-title` 强调。地址和回复计数用 `text-meta` muted。完整排名在详情对话框里展开，关闭后留在原来那一行。
+- [SHOULD] 768px 起表头与内容共用列线，1024px 起百分比旁加静态置信度条。768px 以下首行并排放第一候选和百分比，来源和时间排在下方，省去与第一候选同名的请求模型。删除按钮保留 44px 触控区域，和正文错开。
 
 ### 主从浏览
 
@@ -131,7 +138,7 @@ version: 2026-12-26
 - [SHOULD] 型号 600 字重，单行显示，最大 112px，放不下时整体缩小。置信度 72px，基线与色图下缘对齐，右侧两行 20px muted 说明。
 - [SHOULD] 后续候选排成三列：序号和名称在上，置信度条和百分比在下，字号 20px；名称超出列宽时缩小。
 - [SHOULD] 页脚左侧为 18px muted 限制说明，右侧为同字号的日期。
-- [MUST] 页面显示低置信度警告时，导出图片在主区下方显示同一句话：前景色文字，前面加 14px 的 warning 色方块。
+- [MUST] 导出图片在主区下方按页面顺序只显示各条警告的标题。用前景色文字，每条警告首行前加 14px 的 warning 色方块，续行与首行文字左对齐。
 - [MUST] 零置信度的条形宽度为零；不可用的置信度显示破折号，不画条形。
 
 ### 链接预览图
@@ -190,6 +197,8 @@ version: 2026-12-26
 - [SHOULD] 断点只用以下四个：640px（容器内边距、顶栏双行）、768px（固定操作栏、候选行两行、列表与表格切换、触控尺寸）、1024px（三列网格、文档侧栏、主从分栏、证据两列）、1280px（文档本页目录、顶栏下载进度的方格与横线切换、检测页页头的新增模型列表位置、提示条的赞助文字位置）。文档站 Fumadocs 的 `md` 断点设为 1024px。
 
 ### 控件与状态
+
+- [SHOULD] 二次确认浮层使用 `DialogContent variant="confirmation"`，单独显示遮罩和 `--shadow-overlay` 阴影。标题使用 `text-section-title`，前置 20px 的 destructive 色 `TriangleAlert`。底部取消按钮用 `outline` 并优先获得焦点，最终确认危险操作用实底 `Button variant="destructiveSolid"`。
 
 - [SHOULD] 按钮 `Button`：每个操作区只有一个 `default`（primary）主按钮，放在最右；次要操作用 `outline`；工具栏和行内低优先级操作用 `ghost`；危险操作用 `destructive`。操作栏用默认尺寸（36px），行内用 `sm`，图标按钮用 `icon-*`。
 - [SHOULD] 状态徽标：`Badge` 高 22px、`--radius-badge`、`text-meta` font-medium，色调取 `toneClass` 的 muted、success、warning、destructive；进行中时在文字前加旋转的 lucide `Loader2`。

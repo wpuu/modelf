@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T06:03:42.510Z",
-  "fingerprint": "1d31bd2dd5bc35d6715f13ece24ba5e51044494f98c6667cd39c8b2bc8386232",
+  "generated_at": "2026-12-31T10:04:22.840Z",
+  "fingerprint": "232f77e05c8b4905dcab6eba190069fb707b014be494790553f215fe7e285774",
   "bank_sha256": "25029b7342d9236babfe37312906c0eb3a56eee93d4d52c3dda695149c5a70b6",
   "reference_sha256": "c336b7a51751903e2d43523a4e265e58aed0395609ccd98fbd47089da03d2a93",
   "dataset_sha256": "0fa2d267919ba02e133805244aa25657be4203838ee2a744ae1b8915a2e464af",
-  "evaluator_sha256": "a841271c9fc5cbfabca57c5c8c8f41119cb815baf3355ac62b56ff980edade84",
+  "evaluator_sha256": "89bb6d3bd40eeae5a98d07cd4d2b8f98ef19eaf9f5240e13f395726e68ec08ec",
   "suite_sha256": "e2bf7052a838734d0cc1235cc3a200eeaf201c1718a5eed94d211d83d991c75e",
-  "scorer_sha256": "db1c0fb837a7b18a0d2a669b35c3afe111ea5a18ef6ded466ee1c2f92a7fb3ba",
+  "scorer_sha256": "eda76db08d9d67cae94057e7e36eeeaa8f44d89c90ee8a5368e1a204923df789",
   "test_set_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0",
   "status": "complete-with-failures",
   "collection_complete": true,
@@ -49,7 +49,7 @@
     "full_group_top1_over_planned": 0.9285714285714286,
     "full_group_top1_over_complete": 0.9388888888888889,
     "full_group_top3_over_complete": 0.9777777777777777,
-    "first_pass_ui_top1_over_planned": 0.5659340659340659,
+    "first_pass_ui_top1_over_planned": 0.7362637362637363,
     "first_pass_complete_groups": 111,
     "ui_top1_over_planned": 0.9285714285714286,
     "family_accuracy_over_complete": 0.9777777777777777,
@@ -2263,12 +2263,12 @@
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "不像语言模型回答",
+          "reason": "相邻数字的变化方式与参考库中的语言模型回答不同，常见于程序生成、排序或打乱顺序的数字。未生成排名。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "sequence-shape"
         },
-        "decision": "unscorable",
+        "decision": "not_model",
         "probability_status": "unavailable",
         "truth_rank": null,
         "truth_probability": null,
@@ -2663,23 +2663,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "claude-sonnet-5",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "claude-sonnet-5",
+            "probability": null,
+            "score": 3.901498369640558
+          },
+          {
+            "model": "qwen4-35b-a3b",
+            "probability": null,
+            "score": 2.457758429900844
+          },
+          {
+            "model": "claude-fable-5",
+            "probability": null,
+            "score": 1.9475675219945487
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -3908,23 +3924,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "claude-fable-5",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "claude-fable-5",
+            "probability": null,
+            "score": 4.180882169034856
+          },
+          {
+            "model": "claude-fable-5.1",
+            "probability": null,
+            "score": 2.9554825599413803
+          },
+          {
+            "model": "claude-opus-5",
+            "probability": null,
+            "score": 2.5188539937070904
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -4313,23 +4345,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "gemini-3.1-pro-preview",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "gemini-3.1-pro-preview",
+            "probability": null,
+            "score": 3.431844803620784
+          },
+          {
+            "model": "gemini-3.5-flash",
+            "probability": null,
+            "score": 1.8712331924373664
+          },
+          {
+            "model": "gemini-4-hydrogen",
+            "probability": null,
+            "score": 1.724448220762612
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -4403,23 +4451,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "gemini-3.1-pro-preview",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "gemini-3.1-pro-preview",
+            "probability": null,
+            "score": 3.5093742523642795
+          },
+          {
+            "model": "gemini-3.6-flash",
+            "probability": null,
+            "score": 2.2922179065770933
+          },
+          {
+            "model": "gemini-4-hydrogen",
+            "probability": null,
+            "score": 2.0998127465447833
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -4493,23 +4557,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "gemini-3.5-flash",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "gemini-3.5-flash",
+            "probability": null,
+            "score": 3.878369421782657
+          },
+          {
+            "model": "gemini-3.7-flash",
+            "probability": null,
+            "score": 2.29729172289863
+          },
+          {
+            "model": "gemini-3.6-flash",
+            "probability": null,
+            "score": 2.2508327970138287
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -5318,23 +5398,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "grok-4.5",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "grok-4.5",
+            "probability": null,
+            "score": 3.369589649392938
+          },
+          {
+            "model": "grok-4.6",
+            "probability": null,
+            "score": 2.5606474490252804
+          },
+          {
+            "model": "mimo-v2.5-pro",
+            "probability": null,
+            "score": 2.1633722254240917
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -5408,23 +5504,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "grok-4.5",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "grok-4.5",
+            "probability": null,
+            "score": 3.3434819637882582
+          },
+          {
+            "model": "grok-4.6",
+            "probability": null,
+            "score": 2.8918991751218828
+          },
+          {
+            "model": "qwen3.8-flash",
+            "probability": null,
+            "score": 2.1499598684229886
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -5918,23 +6030,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "glm-5.2",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "glm-5.2",
+            "probability": null,
+            "score": 2.961690128810732
+          },
+          {
+            "model": "mimo-v2.5",
+            "probability": null,
+            "score": 1.8516978444440615
+          },
+          {
+            "model": "mimo-v2.5-pro",
+            "probability": null,
+            "score": 1.8007288755155422
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -6008,23 +6136,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "glm-5.2",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "glm-5.2",
+            "probability": null,
+            "score": 4.484029137951923
+          },
+          {
+            "model": "glm-5.3",
+            "probability": null,
+            "score": 1.6300492550617967
+          },
+          {
+            "model": "step-5",
+            "probability": null,
+            "score": 1.4293735326982684
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -6098,23 +6242,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "glm-5.3",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "glm-5.3",
+            "probability": null,
+            "score": 3.6131531239292505
+          },
+          {
+            "model": "glm-5.3-flashx",
+            "probability": null,
+            "score": 2.088352658541341
+          },
+          {
+            "model": "glm-5.3-flash",
+            "probability": null,
+            "score": 1.9487327134068724
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -6188,23 +6348,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "glm-5.3",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "glm-5.3",
+            "probability": null,
+            "score": 3.646898206672989
+          },
+          {
+            "model": "claude-sonnet-5.5",
+            "probability": null,
+            "score": 1.6112922484308372
+          },
+          {
+            "model": "deepseek-v4-flash",
+            "probability": null,
+            "score": 1.5853288890830792
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -6278,22 +6454,38 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
+        "prediction": "muse-spark-1.2",
         "correct": false,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 2,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
+        "top3": [
+          {
+            "model": "muse-spark-1.2",
+            "probability": null,
+            "score": 2.294749739872417
+          },
+          {
+            "model": "qwen3.8-max-0902",
+            "probability": null,
+            "score": 2.173935176741183
+          },
+          {
+            "model": "kimi-k3.2-flash",
+            "probability": null,
+            "score": 2.139425605162973
+          }
+        ],
         "family_correct": false
       },
       "samples": [
@@ -7304,23 +7496,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "grok-4.7",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "grok-4.7",
+            "probability": null,
+            "score": 3.3077594061472686
+          },
+          {
+            "model": "grok-4.6",
+            "probability": null,
+            "score": 2.3977542563356424
+          },
+          {
+            "model": "kimi-k3.1-pro",
+            "probability": null,
+            "score": 1.8376831030275202
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -7394,23 +7602,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "grok-4.7",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "grok-4.7",
+            "probability": null,
+            "score": 3.476580379672333
+          },
+          {
+            "model": "grok-4.6",
+            "probability": null,
+            "score": 2.1637727324597957
+          },
+          {
+            "model": "grok-4.5",
+            "probability": null,
+            "score": 2.059361372781358
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -7628,23 +7852,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "mimo-v2.5-pro",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "mimo-v2.5-pro",
+            "probability": null,
+            "score": 3.292396224679349
+          },
+          {
+            "model": "mimo-v2.5",
+            "probability": null,
+            "score": 2.6535131671721675
+          },
+          {
+            "model": "grok-4.5",
+            "probability": null,
+            "score": 2.068502612611519
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -7895,23 +8135,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "mimo-v2.6-flash",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "mimo-v2.6-flash",
+            "probability": null,
+            "score": 2.9199513331273668
+          },
+          {
+            "model": "seed-2.0-lite",
+            "probability": null,
+            "score": 2.126329374840033
+          },
+          {
+            "model": "muse-ember-1.1",
+            "probability": null,
+            "score": 2.091992854029957
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -8129,23 +8385,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "step-5-preview",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "step-5-preview",
+            "probability": null,
+            "score": 3.380648945676267
+          },
+          {
+            "model": "step-5",
+            "probability": null,
+            "score": 1.420449162427583
+          },
+          {
+            "model": "swe-2.1",
+            "probability": null,
+            "score": 1.3859060006562829
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -9353,23 +9625,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "deepseek-v4-pro-0813",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "deepseek-v4-pro-0813",
+            "probability": null,
+            "score": 2.804411376401391
+          },
+          {
+            "model": "deepseek-v4-pro",
+            "probability": null,
+            "score": 2.3395520516856
+          },
+          {
+            "model": "kimi-k3.1-pro",
+            "probability": null,
+            "score": 1.7648163765244638
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -9443,23 +9731,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
+        "prediction": "deepseek-v4-pro",
         "correct": false,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 2,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "deepseek-v4-pro",
+            "probability": null,
+            "score": 3.3433208597031956
+          },
+          {
+            "model": "deepseek-v4-pro-0813",
+            "probability": null,
+            "score": 3.2383142433560144
+          },
+          {
+            "model": "qwen3.8-omni-flash",
+            "probability": null,
+            "score": 1.349600358184679
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -9533,23 +9837,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
+        "prediction": "deepseek-v4-pro-0813",
         "correct": false,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 2,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "deepseek-v4-pro-0813",
+            "probability": null,
+            "score": 2.9216732135021948
+          },
+          {
+            "model": "deepseek-v4-pro",
+            "probability": null,
+            "score": 2.707523318331825
+          },
+          {
+            "model": "mimo-v2.6-pro",
+            "probability": null,
+            "score": 1.8740225728356679
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -9623,23 +9943,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "deepseek-v4-pro",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "deepseek-v4-pro",
+            "probability": null,
+            "score": 2.809034307994156
+          },
+          {
+            "model": "deepseek-v4-pro-0813",
+            "probability": null,
+            "score": 2.281844151977352
+          },
+          {
+            "model": "kimi-k3",
+            "probability": null,
+            "score": 2.1939289277480682
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -9923,23 +10259,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "deepseek-v3.2",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "deepseek-v3.2",
+            "probability": null,
+            "score": 2.9202921405333875
+          },
+          {
+            "model": "mimo-v2.5-pro",
+            "probability": null,
+            "score": 2.2696313454798895
+          },
+          {
+            "model": "mistral-5-nano",
+            "probability": null,
+            "score": 1.989153807050061
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -11147,23 +11499,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "gpt-5.6-sol",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "gpt-5.6-sol",
+            "probability": null,
+            "score": 3.2831443773937137
+          },
+          {
+            "model": "gpt-5.5",
+            "probability": null,
+            "score": 2.161700226963159
+          },
+          {
+            "model": "gpt-6-sol",
+            "probability": null,
+            "score": 1.9800920245055038
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -11237,23 +11605,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "gpt-5.6-sol",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "gpt-5.6-sol",
+            "probability": null,
+            "score": 3.2270710901381707
+          },
+          {
+            "model": "gpt-6-sol",
+            "probability": null,
+            "score": 1.8585516698530888
+          },
+          {
+            "model": "gpt-5.5",
+            "probability": null,
+            "score": 1.7435038108762777
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -11852,23 +12236,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "seed-2.0-mini",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "seed-2.0-mini",
+            "probability": null,
+            "score": 4.54978362709098
+          },
+          {
+            "model": "seed-2.1-turbo",
+            "probability": null,
+            "score": 2.227863408402497
+          },
+          {
+            "model": "mimo-v2.5-pro",
+            "probability": null,
+            "score": 1.9892513557239249
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -11942,23 +12342,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "seed-2.0-lite",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "seed-2.0-lite",
+            "probability": null,
+            "score": 4.028515753901219
+          },
+          {
+            "model": "seed-2.1-turbo",
+            "probability": null,
+            "score": 2.1828060418823054
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "probability": null,
+            "score": 1.861415410475861
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -12242,22 +12658,38 @@
         "family_correct": false
       },
       "first_pass": {
-        "prediction": "",
+        "prediction": "mimo-v2.5",
         "correct": false,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 36,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
+        "top3": [
+          {
+            "model": "mimo-v2.5",
+            "probability": null,
+            "score": 2.597029664248396
+          },
+          {
+            "model": "kimi-k3.2-flash",
+            "probability": null,
+            "score": 1.719516147022905
+          },
+          {
+            "model": "mimo-v2.5-pro",
+            "probability": null,
+            "score": 1.6643180070473882
+          }
+        ],
         "family_correct": false
       },
       "samples": [
@@ -12542,22 +12974,38 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
+        "prediction": "mimo-v2.5-pro",
         "correct": false,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 5,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
+        "top3": [
+          {
+            "model": "mimo-v2.5-pro",
+            "probability": null,
+            "score": 2.1165439435081996
+          },
+          {
+            "model": "qwen3.8-27b",
+            "probability": null,
+            "score": 2.071796924222321
+          },
+          {
+            "model": "mimo-v2.5",
+            "probability": null,
+            "score": 1.8523428266113902
+          }
+        ],
         "family_correct": false
       },
       "samples": [
@@ -12632,22 +13080,38 @@
         "family_correct": false
       },
       "first_pass": {
-        "prediction": "",
+        "prediction": "hy4.1-flash",
         "correct": false,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 5,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
+        "top3": [
+          {
+            "model": "hy4.1-flash",
+            "probability": null,
+            "score": 1.6715779058569527
+          },
+          {
+            "model": "deepseek-v4-pro-0813",
+            "probability": null,
+            "score": 1.6140816896258068
+          },
+          {
+            "model": "mimo-v2.5-pro",
+            "probability": null,
+            "score": 1.5724918426529513
+          }
+        ],
         "family_correct": false
       },
       "samples": [
@@ -13352,23 +13816,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "kimi-k3.1-pro",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "kimi-k3.1-pro",
+            "probability": null,
+            "score": 2.4107798429984317
+          },
+          {
+            "model": "swe-2.1",
+            "probability": null,
+            "score": 1.813671365655905
+          },
+          {
+            "model": "grok-4.6",
+            "probability": null,
+            "score": 1.4796068029513296
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -13757,23 +14237,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "minimax-m3.1-flash",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "minimax-m3.1-flash",
+            "probability": null,
+            "score": 4.428330984643841
+          },
+          {
+            "model": "mistral-5-nano",
+            "probability": null,
+            "score": 1.7417682509645709
+          },
+          {
+            "model": "step-5",
+            "probability": null,
+            "score": 1.691749437532428
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -15947,23 +16443,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "hy4",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "hy4",
+            "probability": null,
+            "score": 4.159194787453017
+          },
+          {
+            "model": "hy4-preview",
+            "probability": null,
+            "score": 1.637713297391259
+          },
+          {
+            "model": "claude-opus-5",
+            "probability": null,
+            "score": 1.5683329552820204
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -16424,23 +16936,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "swe-2.1",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "swe-2.1",
+            "probability": null,
+            "score": 3.279548593943006
+          },
+          {
+            "model": "kimi-k3.1-pro",
+            "probability": null,
+            "score": 1.8082530922191995
+          },
+          {
+            "model": "deepseek-v4.1-flash",
+            "probability": null,
+            "score": 1.2642545370690728
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -17111,23 +17639,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "ergo-1.0",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "ergo-1.0",
+            "probability": null,
+            "score": 3.437908966078476
+          },
+          {
+            "model": "kimi-k3.1-pro",
+            "probability": null,
+            "score": 1.7451008658653913
+          },
+          {
+            "model": "gpt-5.5",
+            "probability": null,
+            "score": 1.7177824464171652
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -18881,23 +19425,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "mistral-5-flash",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "mistral-5-flash",
+            "probability": null,
+            "score": 2.836030302564471
+          },
+          {
+            "model": "kimi-k3.1-pro",
+            "probability": null,
+            "score": 1.8936824691166385
+          },
+          {
+            "model": "ergo-1.0",
+            "probability": null,
+            "score": 1.7259609105592268
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -19148,23 +19708,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "mistral-5-nano",
+        "correct": true,
         "used_outputs": 2,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 2/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 2/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "mistral-5-nano",
+            "probability": null,
+            "score": 4.083231149140778
+          },
+          {
+            "model": "qwen4-max",
+            "probability": null,
+            "score": 1.7562910176059623
+          },
+          {
+            "model": "deepseek-v4.1-flash-1214",
+            "probability": null,
+            "score": 1.5629380412389837
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
@@ -19238,23 +19814,39 @@
         "family_correct": true
       },
       "first_pass": {
-        "prediction": "",
-        "correct": false,
+        "prediction": "kimi-k3.2-flash",
+        "correct": true,
         "used_outputs": 1,
         "evidence": {
           "insufficient": true,
-          "label": "需要三条完整回答",
-          "reason": "当前有 1/3 条有效回答。请补齐原来的三条回答后重新检测。",
+          "label": "部分样本排名",
+          "reason": "使用 1/3 条有效回答生成排名。补齐三条有效回答后才能计算置信度。",
           "threshold": null,
-          "method": "complete-three-answers"
+          "method": "partial-sample-ranking"
         },
-        "decision": "unscorable",
+        "decision": "partial",
         "probability_status": "unavailable",
-        "truth_rank": null,
+        "truth_rank": 1,
         "truth_probability": null,
         "top1_probability": null,
-        "top3": [],
-        "family_correct": false
+        "top3": [
+          {
+            "model": "kimi-k3.2-flash",
+            "probability": null,
+            "score": 2.416855159296512
+          },
+          {
+            "model": "deepseek-v4-flash-0731",
+            "probability": null,
+            "score": 1.780010469001287
+          },
+          {
+            "model": "gpt-6-astra",
+            "probability": null,
+            "score": 1.3039140968619343
+          }
+        ],
+        "family_correct": true
       },
       "samples": [
         {
